@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.E. Crestwell Capital | Opportunity Intelligence &amp; Capital Advisory</title>
+<meta name="description" content="M.E. Crestwell Capital helps investors, brokers, lenders, advisors, and property owners identify, evaluate, package, and connect real estate capital opportunities. Powered by CrestwellIQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg-primary:#07090D;
+--bg-secondary:#0D1117;
+--bg-tertiary:#121821;
+--card-bg:rgba(18,24,33,0.72);
+--card-border:rgba(214,176,75,0.22);
+--gold-primary:#D6B04B;
+--gold-secondary:#B88A2E;
+--gold-muted:#8A6A2A;
+--cream:#F4EFE3;
+--text-primary:#F8F5EA;
+--text-secondary:#B8C0CC;
+--text-muted:#7E8794;
+--line-subtle:rgba(255,255,255,0.08);
+--success-green:#2F8F6B;
+--warning-red:#B84747;
+--font-display:'Inter Tight',sans-serif;
+--font-body:'Inter',sans-serif;
+--font-mono:'IBM Plex Mono',monospace;
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--bg-primary);color:var(--text-primary);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+@media(min-width:768px){.container{padding:0 40px}}
+@media(min-width:1024px){.container{padding:0 48px}}
+
+/* ===== SECTION LABEL ===== */
+.section-label{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold-primary);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.section-label::before{content:'';width:24px;height:1px;background:var(--gold-primary)}
+.section-headline{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);font-weight:700;line-height:1.15;color:var(--text-primary);margin-bottom:20px;max-width:800px}
+.section-body{font-size:17px;line-height:1.7;color:var(--text-secondary);max-width:680px;margin-bottom:40px}
+.section-padding{padding:120px 0}
+@media(max-width:768px){.section-padding{padding:80px 0}}
+
+/* ===== REVEAL ANIMATION ===== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.9s cubic-bezier(0.22,1,0.36,1),transform 0.9s cubic-bezier(0.22,1,0.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+.reveal-delay-5{transition-delay:0.5s}
+
+/* ===== NAVIGATION ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:76px;background:rgba(7,9,13,0.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line-subtle);display:flex;align-items:center;transition:background 0.3s}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1280px;margin:0 auto;padding:0 24px}
+@media(min-width:768px){.nav-inner{padding:0 40px}}
+.nav-logo img{height:40px;width:auto}
+.nav-links{display:none;list-style:none;gap:32px;align-items:center}
+@media(min-width:1024px){.nav-links{display:flex}}
+.nav-links a{font-family:var(--font-display);font-size:13px;font-weight:500;letter-spacing:0.5px;color:var(--text-secondary);transition:color 0.18s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--text-primary)}
+.nav-cta-wrap{display:none;align-items:center}
+@media(min-width:1024px){.nav-cta-wrap{display:flex}}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:var(--gold-primary);color:var(--bg-primary);font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:0.3px;border-radius:999px;transition:all 0.18s;border:none;cursor:pointer}
+.btn-primary:hover,.btn-primary:focus-visible{background:#e0be5a;box-shadow:0 0 24px rgba(214,176,75,0.25)}
+.btn-primary:hover .btn-arrow{transform:translateX(4px)}
+.btn-primary:focus-visible{outline:2px solid var(--gold-primary);outline-offset:3px}
+.btn-arrow{transition:transform 0.18s;display:inline-block}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:transparent;color:var(--gold-primary);font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:0.3px;border-radius:999px;border:1px solid var(--gold-primary);transition:all 0.18s;cursor:pointer}
+.btn-secondary:hover,.btn-secondary:focus-visible{background:rgba(214,176,75,0.1);box-shadow:0 0 20px rgba(214,176,75,0.12)}
+.btn-secondary:focus-visible{outline:2px solid var(--gold-primary);outline-offset:3px}
+
+/* Mobile menu */
+.nav-hamburger{display:flex;flex-direction:column;gap:5px;padding:8px;cursor:pointer;background:none;border:none}
+@media(min-width:1024px){.nav-hamburger{display:none}}
+.nav-hamburger span{display:block;width:22px;height:2px;background:var(--text-primary);transition:all 0.3s}
+.nav-hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.nav-hamburger.active span:nth-child(2){opacity:0}
+.nav-hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{position:fixed;top:76px;left:0;right:0;bottom:0;background:rgba(7,9,13,0.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a{font-family:var(--font-display);font-size:20px;font-weight:500;color:var(--text-primary);transition:color 0.18s}
+.mobile-menu a:hover{color:var(--gold-primary)}
+.mobile-menu .btn-primary{margin-top:16px}
+
+/* Mobile sticky CTA */
+.mobile-sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:998;padding:12px 16px;background:rgba(7,9,13,0.95);backdrop-filter:blur(12px);border-top:1px solid var(--line-subtle)}
+@media(max-width:1023px){.mobile-sticky-cta{display:block}}
+.mobile-sticky-cta .btn-primary{width:100%;justify-content:center}
+
+/* ===== HERO ===== */
+.hero{min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:76px}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:60px 60px;animation:gridShift 30s linear infinite}
+@keyframes gridShift{0%{transform:translate(0,0)}100%{transform:translate(60px,60px)}}
+.hero-contour{position:absolute;inset:0;opacity:0.04;background:radial-gradient(ellipse at 30% 60%,rgba(214,176,75,0.15),transparent 60%),radial-gradient(ellipse at 70% 40%,rgba(184,192,204,0.08),transparent 50%)}
+.hero-inner{display:grid;grid-template-columns:1fr;gap:48px;position:relative;z-index:1;width:100%;max-width:1280px;margin:0 auto;padding:0 24px}
+@media(min-width:768px){.hero-inner{padding:0 40px}}
+@media(min-width:1024px){.hero-inner{grid-template-columns:1fr 1fr;gap:64px;align-items:center}}
+.hero-copy{padding:40px 0}
+.hero-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-primary);margin-bottom:24px;opacity:0;animation:fadeUp 0.9s 0.2s forwards}
+.hero-headline{font-family:var(--font-display);font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.08;color:var(--text-primary);margin-bottom:24px;opacity:0;animation:fadeUp 0.9s 0.4s forwards}
+.hero-subheadline{font-size:17px;line-height:1.7;color:var(--text-secondary);margin-bottom:12px;max-width:520px;opacity:0;animation:fadeUp 0.9s 0.6s forwards}
+.hero-trust{font-family:var(--font-mono);font-size:12px;color:var(--gold-muted);margin-bottom:32px;opacity:0;animation:fadeUp 0.9s 0.7s forwards}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:20px;opacity:0;animation:fadeUp 0.9s 0.8s forwards}
+.hero-micro{font-size:12px;color:var(--text-muted);opacity:0;animation:fadeUp 0.9s 0.9s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* Hero visual */
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:400px;opacity:0;animation:dashboardReveal 1.2s 0.5s forwards}
+@keyframes dashboardReveal{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:scale(1)}}
+.dashboard-mockup{width:100%;max-width:540px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;padding:20px;backdrop-filter:blur(12px);box-shadow:0 24px 80px rgba(0,0,0,0.35)}
+.dashboard-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line-subtle)}
+.dashboard-title{font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--text-primary);display:flex;align-items:center;gap:8px}
+.dashboard-title .dot{width:8px;height:8px;border-radius:50%;background:var(--gold-primary);animation:pulse 3s infinite}
+@keyframes pulse{0%,100%{opacity:0.6;box-shadow:0 0 4px rgba(214,176,75,0.2)}50%{opacity:1;box-shadow:0 0 12px rgba(214,176,75,0.5)}}
+.dashboard-dots{display:flex;gap:6px}
+.dashboard-dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.15)}
+.dashboard-dots span:first-child{background:var(--warning-red)}
+.dashboard-dots span:nth-child(2){background:var(--gold-primary)}
+.dashboard-dots span:last-child{background:var(--success-green)}
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dash-cell{background:rgba(255,255,255,0.03);border:1px solid var(--line-subtle);border-radius:12px;padding:16px}
+.dash-cell-label{font-family:var(--font-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px}
+.dash-cell-value{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--text-primary)}
+.dash-cell-value.gold{color:var(--gold-primary)}
+.dash-cell-value.green{color:var(--success-green)}
+.dash-cell-sub{font-size:11px;color:var(--text-muted);margin-top:4px}
+.dashboard-bar{margin-top:12px;background:rgba(255,255,255,0.03);border:1px solid var(--line-subtle);border-radius:12px;padding:16px}
+.bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.bar-row:last-child{margin-bottom:0}
+.bar-label{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);width:70px;flex-shrink:0}
+.bar-track{flex:1;height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width 1.5s ease}
+.bar-fill.gold{background:linear-gradient(90deg,var(--gold-muted),var(--gold-primary))}
+.bar-fill.green{background:linear-gradient(90deg,#1a6b4a,var(--success-green))}
+.bar-fill.blue{background:linear-gradient(90deg,#2a5090,#4a8ee6)}
+
+/* Floating cards */
+.float-card{position:absolute;background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:14px 18px;backdrop-filter:blur(12px);box-shadow:0 12px 40px rgba(0,0,0,0.3);animation:floatUp 6s ease-in-out infinite;z-index:2}
+@keyframes floatUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float-card-1{top:8%;right:-8%;animation-delay:0s}
+.float-card-2{bottom:15%;left:-5%;animation-delay:1.5s}
+.float-card-3{bottom:5%;right:5%;animation-delay:3s}
+@media(max-width:1023px){.float-card{display:none}}
+.float-card-label{font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
+.float-card-value{font-family:var(--font-display);font-size:16px;font-weight:700}
+.float-card-value.gold{color:var(--gold-primary)}
+.float-card-value.green{color:var(--success-green)}
+.float-card-status{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gold-primary);margin-top:4px}
+.float-card-status .pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--gold-primary);animation:pulse 2s infinite}
+
+/* Scroll cue */
+.scroll-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2}
+.scroll-cue span{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase}
+.scroll-line{width:1px;height:32px;background:linear-gradient(to bottom,var(--gold-primary),transparent);animation:scrollPulse 2s infinite}
+@keyframes scrollPulse{0%,100%{opacity:0.3;height:24px}50%{opacity:1;height:36px}}
+
+/* ===== SECTION 2: MARKET REALITY ===== */
+.market-reality{background:var(--bg-secondary);position:relative;overflow:hidden}
+.market-reality-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px);background-size:80px 80px;transition:transform 0.5s}
+.audience-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:48px}
+@media(min-width:768px){.audience-grid{grid-template-columns:1fr 1fr}}
+.audience-card{background:var(--card-bg);border:1px solid var(--line-subtle);border-radius:20px;padding:36px 32px;backdrop-filter:blur(8px);transition:all 0.4s cubic-bezier(0.22,1,0.36,1);position:relative;overflow:hidden}
+.audience-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-primary),transparent);opacity:0;transition:opacity 0.4s}
+.audience-card:hover{transform:translateY(-6px);border-color:var(--card-border);box-shadow:0 0 32px rgba(214,176,75,0.08)}
+.audience-card:hover::before{opacity:1}
+.audience-card-title{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-primary);margin-bottom:12px}
+.audience-card h3{font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.25;margin-bottom:12px}
+.audience-card p{font-size:15px;color:var(--text-secondary);line-height:1.65}
+
+/* ===== SECTION 3: PROCESS ===== */
+.process-section{background:var(--bg-primary)}
+.process-timeline{display:grid;grid-template-columns:1fr;gap:0;margin-top:56px;position:relative}
+@media(min-width:768px){.process-timeline{grid-template-columns:repeat(4,1fr);gap:0}}
+.process-line{display:none}
+@media(min-width:768px){.process-line{display:block;position:absolute;top:32px;left:calc(12.5%);right:calc(12.5%);height:2px;background:var(--line-subtle);z-index:0}.process-line-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold-primary),var(--gold-secondary));transition:width 1.5s ease;border-radius:1px}}
+.process-step{text-align:center;padding:24px 16px;position:relative;z-index:1}
+.process-node{width:48px;height:48px;border-radius:50%;border:2px solid var(--line-subtle);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;background:var(--bg-primary);transition:all 0.5s;font-family:var(--font-mono);font-size:13px;font-weight:500;color:var(--text-muted)}
+.process-step.active .process-node{border-color:var(--gold-primary);color:var(--gold-primary);box-shadow:0 0 20px rgba(214,176,75,0.2)}
+.process-step h3{font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:12px}
+.process-step p{font-size:14px;color:var(--text-secondary);line-height:1.65;max-width:260px;margin:0 auto}
+
+/* ===== SECTION 4: CRESTWELLIQ ===== */
+.iq-showcase{background:var(--bg-secondary);position:relative}
+.iq-layout{display:grid;grid-template-columns:1fr;gap:48px;margin-top:48px}
+@media(min-width:1024px){.iq-layout{grid-template-columns:1fr 1fr;gap:64px;align-items:start}}
+.iq-features{display:flex;flex-direction:column;gap:12px}
+.iq-feature{padding:20px 24px;border-radius:16px;border:1px solid var(--line-subtle);background:transparent;cursor:pointer;transition:all 0.4s;text-align:left}
+.iq-feature:hover,.iq-feature.active{background:var(--card-bg);border-color:var(--card-border)}
+.iq-feature h4{font-family:var(--font-display);font-size:16px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.iq-feature h4::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--text-muted);transition:background 0.3s;flex-shrink:0}
+.iq-feature.active h4::before,.iq-feature:hover h4::before{background:var(--gold-primary);box-shadow:0 0 8px rgba(214,176,75,0.4)}
+.iq-feature p{font-size:14px;color:var(--text-secondary);line-height:1.6;padding-left:16px}
+.iq-visual{position:sticky;top:120px}
+.iq-screen{background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.35)}
+.iq-screen-bar{height:36px;background:rgba(0,0,0,0.3);display:flex;align-items:center;padding:0 14px;gap:8px;border-bottom:1px solid var(--line-subtle)}
+.iq-screen-bar span{width:8px;height:8px;border-radius:50%}
+.iq-screen-bar span:nth-child(1){background:#ff5f57}
+.iq-screen-bar span:nth-child(2){background:#ffbd2e}
+.iq-screen-bar span:nth-child(3){background:#28c840}
+.iq-screen-content{padding:24px;min-height:320px;display:flex;flex-direction:column;gap:16px}
+.iq-screen-title{font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--text-primary);padding-bottom:12px;border-bottom:1px solid var(--line-subtle);display:flex;align-items:center;gap:8px}
+.iq-screen-title .dot{width:8px;height:8px;border-radius:50%;background:var(--gold-primary);animation:pulse 3s infinite}
+.iq-mock-row{display:flex;gap:12px;align-items:center}
+.iq-mock-block{height:10px;border-radius:5px;background:rgba(255,255,255,0.06)}
+.iq-mock-card{background:rgba(255,255,255,0.03);border:1px solid var(--line-subtle);border-radius:12px;padding:16px}
+.iq-mock-card-title{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+
+/* ===== SECTION 5: METHOD ===== */
+.method-section{background:var(--bg-primary);position:relative;overflow:hidden}
+.method-visual{display:flex;justify-content:center;margin-top:56px;margin-bottom:56px}
+.pentagon-wrapper{position:relative;width:100%;max-width:560px;aspect-ratio:1}
+.pentagon-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;z-index:2}
+.pentagon-center-label{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
+.pentagon-center-value{font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--gold-primary);opacity:0.6;transition:opacity 0.8s,text-shadow 0.8s}
+.pentagon-center-value.glow{opacity:1;text-shadow:0 0 20px rgba(214,176,75,0.4)}
+.signal-pillar{position:absolute;width:180px;text-align:center;transition:all 0.6s}
+@media(max-width:640px){.signal-pillar{width:140px;font-size:13px}}
+.signal-pillar.lit .signal-icon{border-color:var(--gold-primary);color:var(--gold-primary);box-shadow:0 0 20px rgba(214,176,75,0.25)}
+.signal-icon{width:52px;height:52px;border-radius:50%;border:2px solid var(--line-subtle);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:var(--font-mono);font-size:18px;color:var(--text-muted);transition:all 0.5s;background:var(--bg-primary)}
+.signal-pillar h4{font-family:var(--font-display);font-size:14px;font-weight:600;margin-bottom:4px}
+.signal-pillar p{font-size:12px;color:var(--text-muted);line-height:1.5}
+.pillar-1{top:2%;left:50%;transform:translateX(-50%)}
+.pillar-2{top:28%;right:2%}
+.pillar-3{bottom:10%;right:12%}
+.pillar-4{bottom:10%;left:12%}
+.pillar-5{top:28%;left:2%}
+@media(max-width:640px){
+.pentagon-wrapper{max-width:100%}
+.signal-pillar{position:relative;width:100%;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;padding:16px 0;border-bottom:1px solid var(--line-subtle)}
+.pentagon-center{position:relative;top:auto;left:auto;transform:none;margin-bottom:24px}
+.method-visual{flex-direction:column}
+}
+/* Signal lines (SVG drawn on desktop) */
+.signal-lines{position:absolute;inset:0;z-index:1;pointer-events:none}
+.signal-lines line{stroke:var(--line-subtle);stroke-width:1;transition:stroke 0.6s,opacity 0.6s}
+.signal-lines line.lit{stroke:var(--gold-primary);opacity:0.5}
+
+/* ===== SECTION 6: SERVICES ===== */
+.services-section{background:var(--bg-secondary)}
+.services-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:48px}
+@media(min-width:768px){.services-grid{grid-template-columns:1fr 1fr}}
+.service-card{background:var(--card-bg);border:1px solid var(--line-subtle);border-radius:20px;padding:36px 32px;backdrop-filter:blur(8px);transition:all 0.4s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.service-card::after{content:'';position:absolute;top:0;left:24px;width:40px;height:3px;background:var(--gold-muted);border-radius:0 0 2px 2px;transition:all 0.4s}
+.service-card:hover{border-color:var(--card-border);background:rgba(18,24,33,0.85)}
+.service-card:hover::after{width:60px;background:var(--gold-primary)}
+.service-card h3{font-family:var(--font-display);font-size:20px;font-weight:700;margin-bottom:12px;margin-top:16px}
+.service-card .desc{font-size:15px;color:var(--text-secondary);line-height:1.65;margin-bottom:20px}
+.service-deliverables{list-style:none;margin-bottom:24px;flex:1}
+.service-deliverables li{font-size:13px;color:var(--text-secondary);padding:6px 0;padding-left:18px;position:relative}
+.service-deliverables li::before{content:'';position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--gold-muted)}
+.service-cta{font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--gold-primary);display:inline-flex;align-items:center;gap:8px;transition:gap 0.18s}
+.service-cta:hover{gap:12px}
+.service-cta .arrow{transition:transform 0.18s}
+
+/* ===== SECTION 7: PARTNER ECOSYSTEM ===== */
+.partners-section{background:var(--bg-primary)}
+.partners-layout{display:grid;grid-template-columns:1fr;gap:48px;margin-top:48px}
+@media(min-width:1024px){.partners-layout{grid-template-columns:1fr 1.2fr;gap:64px}}
+.partners-sticky{position:relative}
+@media(min-width:1024px){.partners-sticky{position:sticky;top:120px;align-self:start}}
+.partner-rows{display:flex;flex-direction:column;gap:4px}
+.partner-row{padding:24px;border-radius:16px;border:1px solid var(--line-subtle);transition:all 0.4s;cursor:default}
+.partner-row:hover{border-color:var(--card-border);background:var(--card-bg);transform:translateX(4px)}
+.partner-row h4{font-family:var(--font-display);font-size:17px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.partner-row h4::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--gold-primary)}
+.partner-row p{font-size:14px;color:var(--text-secondary);line-height:1.6;padding-left:14px}
+.partner-row .how-help{font-size:12px;color:var(--gold-muted);padding-left:14px;margin-top:4px;max-height:0;overflow:hidden;transition:max-height 0.4s,opacity 0.4s;opacity:0}
+.partner-row:hover .how-help{max-height:40px;opacity:1}
+.partners-cta{margin-top:24px}
+
+/* ===== SECTION 8: OPPORTUNITY PACKAGING ===== */
+.packaging-section{background:var(--bg-secondary);overflow:hidden}
+.packaging-visual{display:flex;justify-content:center;margin-top:56px;position:relative;min-height:320px}
+.report-stack{position:relative;width:100%;max-width:640px;height:360px}
+.report-card{position:absolute;background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;padding:32px;width:280px;box-shadow:0 24px 80px rgba(0,0,0,0.35);transition:all 0.5s cubic-bezier(0.22,1,0.36,1);cursor:default;backdrop-filter:blur(8px)}
+@media(max-width:640px){.report-card{position:relative;width:100%;margin-bottom:16px}}
+.report-card:hover{z-index:10!important;transform:translateY(-8px) rotate(0deg)!important;box-shadow:0 32px 80px rgba(0,0,0,0.45),0 0 32px rgba(214,176,75,0.1)}
+.report-card-1{top:0;left:0;z-index:3;transform:rotate(-2deg)}
+.report-card-2{top:30px;left:50%;transform:translateX(-50%) rotate(0deg);z-index:2}
+.report-card-3{top:60px;right:0;z-index:1;transform:rotate(2deg)}
+@media(max-width:640px){.report-card-1,.report-card-2,.report-card-3{transform:none!important;top:auto;left:auto;right:auto}}
+.report-card-icon{width:40px;height:40px;border-radius:10px;background:rgba(214,176,75,0.1);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:18px}
+.report-card h4{font-family:var(--font-display);font-size:16px;font-weight:600;margin-bottom:8px}
+.report-card p{font-size:13px;color:var(--text-secondary);line-height:1.6}
+
+/* ===== SECTION 9: FOUNDER ===== */
+.founder-section{background:var(--bg-primary)}
+.founder-layout{display:grid;grid-template-columns:1fr;gap:48px;margin-top:48px}
+@media(min-width:1024px){.founder-layout{grid-template-columns:auto 1fr;gap:64px;align-items:start}}
+.founder-visual{display:flex;justify-content:center}
+.founder-portrait{width:280px;height:360px;border-radius:20px;background:linear-gradient(135deg,var(--bg-tertiary),var(--bg-secondary));border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.founder-portrait-placeholder{font-family:var(--font-display);font-size:64px;font-weight:800;color:var(--gold-muted);opacity:0.3}
+.founder-play{position:absolute;bottom:20px;right:20px;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold-primary);display:flex;align-items:center;justify-content:center;background:rgba(7,9,13,0.7);backdrop-filter:blur(8px);transition:all 0.3s;cursor:pointer}
+.founder-play:hover{background:rgba(214,176,75,0.15);box-shadow:0 0 20px rgba(214,176,75,0.2)}
+.founder-play svg{fill:var(--gold-primary);width:16px;height:16px;margin-left:2px}
+.founder-copy h2{font-family:var(--font-display);font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.15;margin-bottom:24px}
+.founder-text{font-size:16px;color:var(--text-secondary);line-height:1.75;margin-bottom:24px}
+.founder-quote{font-family:var(--font-display);font-size:20px;font-weight:500;font-style:italic;color:var(--cream);padding-left:20px;border-left:3px solid var(--gold-primary);margin-bottom:32px;line-height:1.5}
+
+/* ===== SECTION 10: REAL WORLD ===== */
+.realworld-section{background:var(--bg-secondary)}
+.realworld-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:20px;padding:48px;max-width:880px;margin:48px auto 0;box-shadow:0 24px 80px rgba(0,0,0,0.25);position:relative;overflow:hidden}
+.realworld-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-muted),var(--gold-primary),var(--gold-muted))}
+.realworld-card h3{font-family:var(--font-display);font-size:22px;font-weight:700;margin-bottom:20px}
+.realworld-card p{font-size:16px;color:var(--text-secondary);line-height:1.75;margin-bottom:16px}
+.realworld-card p:last-child{margin-bottom:0}
+.realworld-stat{display:inline-flex;align-items:baseline;gap:8px;margin:20px 0}
+.realworld-stat .val{font-family:var(--font-display);font-size:36px;font-weight:800;color:var(--gold-primary)}
+.realworld-stat .label{font-size:14px;color:var(--text-muted)}
+
+/* ===== SECTION 11: INSIGHTS ===== */
+.insights-section{background:var(--bg-primary)}
+.insights-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:48px}
+@media(min-width:768px){.insights-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.insights-grid{grid-template-columns:1.2fr 1fr}}
+.insight-featured{background:var(--card-bg);border:1px solid var(--line-subtle);border-radius:20px;padding:0;overflow:hidden;transition:all 0.4s;display:flex;flex-direction:column}
+.insight-featured:hover{border-color:var(--card-border)}
+.insight-featured-img{height:200px;background:linear-gradient(135deg,var(--bg-tertiary),rgba(214,176,75,0.08));display:flex;align-items:center;justify-content:center}
+.insight-featured-img span{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase}
+.insight-featured-body{padding:28px;flex:1;display:flex;flex-direction:column}
+.insight-featured-body h3{font-family:var(--font-display);font-size:22px;font-weight:700;margin-bottom:12px;line-height:1.3}
+.insight-featured-body p{font-size:14px;color:var(--text-secondary);line-height:1.6;flex:1}
+.insight-featured-body .read-link{font-family:var(--font-display);font-size:13px;font-weight:600;color:var(--gold-primary);margin-top:16px;display:inline-flex;align-items:center;gap:6px}
+.insight-stack{display:flex;flex-direction:column;gap:16px}
+.insight-card{background:var(--card-bg);border:1px solid var(--line-subtle);border-radius:16px;padding:24px;transition:all 0.4s}
+.insight-card:hover{border-color:var(--card-border);transform:translateY(-2px)}
+.insight-card h4{font-family:var(--font-display);font-size:16px;font-weight:600;margin-bottom:8px;line-height:1.3}
+.insight-card p{font-size:13px;color:var(--text-muted)}
+.insights-cta{margin-top:40px;text-align:center}
+
+/* ===== SECTION 12: FINAL CTA ===== */
+.final-cta{position:relative;overflow:hidden;padding:120px 0;text-align:center}
+.final-cta-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--bg-primary),var(--bg-secondary),rgba(214,176,75,0.05))}
+.final-cta-lines{position:absolute;inset:0;opacity:0.06;background-image:repeating-linear-gradient(45deg,transparent,transparent 100px,rgba(214,176,75,0.1) 100px,rgba(214,176,75,0.1) 101px)}
+.final-cta .container{position:relative;z-index:1}
+.final-cta h2{font-family:var(--font-display);font-size:clamp(28px,4.5vw,48px);font-weight:800;line-height:1.1;margin-bottom:20px;max-width:720px;margin-left:auto;margin-right:auto}
+.final-cta .subheadline{font-size:17px;color:var(--text-secondary);line-height:1.7;max-width:640px;margin:0 auto 40px}
+.final-cta-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:20px}
+.final-cta .microcopy{font-size:12px;color:var(--text-muted);max-width:480px;margin:0 auto}
+
+/* ===== FOOTER ===== */
+.footer{background:#050709;padding:64px 0 32px;border-top:1px solid var(--line-subtle)}
+.footer-top{display:grid;grid-template-columns:1fr;gap:40px;margin-bottom:48px}
+@media(min-width:768px){.footer-top{grid-template-columns:1.5fr 1fr 1fr}}
+.footer-brand p{font-size:13px;color:var(--text-muted);line-height:1.7;margin-top:12px}
+.footer-brand img{height:36px;margin-bottom:8px}
+.footer-links-title{font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px}
+.footer-links ul{list-style:none}
+.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:14px;color:var(--text-secondary);transition:color 0.18s}
+.footer-links a:hover{color:var(--gold-primary)}
+.footer-social{display:flex;gap:16px;margin-top:20px}
+.footer-social a{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-subtle);display:flex;align-items:center;justify-content:center;transition:all 0.3s}
+.footer-social a:hover{border-color:var(--gold-primary);background:rgba(214,176,75,0.08)}
+.footer-social a svg{width:16px;height:16px;fill:var(--text-muted);transition:fill 0.3s}
+.footer-social a:hover svg{fill:var(--gold-primary)}
+.footer-bottom{padding-top:32px;border-top:1px solid var(--line-subtle);display:flex;flex-direction:column;gap:16px}
+@media(min-width:768px){.footer-bottom{flex-direction:row;justify-content:space-between;align-items:center}}
+.footer-disclaimer{font-size:11px;color:var(--text-muted);line-height:1.6;max-width:680px}
+.footer-copyright{font-size:12px;color:var(--text-muted);white-space:nowrap}
+
+/* ===== BACK TO TOP ===== */
+.back-to-top{position:fixed;bottom:80px;right:24px;width:44px;height:44px;border-radius:50%;background:var(--card-bg);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:all 0.3s;z-index:997;backdrop-filter:blur(8px)}
+.back-to-top.visible{opacity:1;pointer-events:auto}
+.back-to-top:hover{background:rgba(214,176,75,0.15);border-color:var(--gold-primary)}
+.back-to-top svg{width:16px;height:16px;fill:var(--gold-primary)}
+
+/* ===== MODALS ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);z-index:2000;opacity:0;pointer-events:none;transition:opacity 0.3s;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{background:var(--bg-secondary);border:1px solid var(--card-border);border-radius:20px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;padding:40px;transform:translateY(20px);transition:transform 0.3s}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-subtle);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-muted);font-size:18px;transition:all 0.2s;background:transparent}
+.modal-close:hover{border-color:var(--text-secondary);color:var(--text-primary)}
+.modal h2{font-family:var(--font-display);font-size:24px;font-weight:700;margin-bottom:8px}
+.modal .modal-sub{font-size:14px;color:var(--text-muted);margin-bottom:28px}
+.form-group{margin-bottom:20px}
+.form-label{display:block;font-family:var(--font-display);font-size:13px;font-weight:500;color:var(--text-secondary);margin-bottom:6px}
+.form-input,.form-select,.form-textarea{width:100%;padding:14px 16px;background:rgba(255,255,255,0.04);border:1px solid var(--line-subtle);border-radius:12px;color:var(--text-primary);font-family:var(--font-body);font-size:15px;transition:border-color 0.2s,box-shadow 0.2s;outline:none}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold-primary);box-shadow:0 0 0 3px rgba(214,176,75,0.15)}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text-muted)}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237E8794' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.form-select option{background:var(--bg-secondary);color:var(--text-primary)}
+.form-textarea{min-height:100px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:480px){.form-row{grid-template-columns:1fr}}
+.form-submit{width:100%;margin-top:8px}
+.form-submit .btn-primary{width:100%;justify-content:center;padding:16px}
+.btn-loading{display:none;width:18px;height:18px;border:2px solid rgba(7,9,13,0.3);border-top-color:var(--bg-primary);border-radius:50%;animation:spin 0.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav" id="nav">
+<div class="nav-inner">
+  <a href="#" class="nav-logo" aria-label="M.E. Crestwell Capital Home">
+    <img src="assets/images/logo-mecrestwell.png" alt="M.E. Crestwell Capital" height="40">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#iq-showcase">CrestwellIQ&trade;</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#partners">Partners</a></li>
+    <li><a href="/blog">Insights</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-cta-wrap">
+    <button class="btn-primary" onclick="openModal('strategy')">Book Strategy Call <span class="btn-arrow">&rarr;</span></button>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+<a href="#hero" onclick="closeMobile()">Home</a>
+<a href="#iq-showcase" onclick="closeMobile()">CrestwellIQ&trade;</a>
+<a href="#services" onclick="closeMobile()">Services</a>
+<a href="#partners" onclick="closeMobile()">Partners</a>
+<a href="/blog" onclick="closeMobile()">Insights</a>
+<a href="#about" onclick="closeMobile()">About</a>
+<a href="#contact" onclick="closeMobile()">Contact</a>
+<button class="btn-primary" onclick="closeMobile();openModal('strategy')">Book Strategy Call <span class="btn-arrow">&rarr;</span></button>
+</div>
+
+<!-- Mobile Sticky CTA -->
+<div class="mobile-sticky-cta" id="mobileCta">
+<button class="btn-primary" onclick="openModal('strategy')">Book Strategy Call <span class="btn-arrow">&rarr;</span></button>
+</div>
+
+<!-- ===== SECTION 1: HERO ===== -->
+<section class="hero" id="hero">
+<div class="hero-bg">
+  <div class="hero-grid"></div>
+  <div class="hero-contour"></div>
+</div>
+<div class="hero-inner">
+  <div class="hero-copy">
+    <div class="hero-eyebrow">Opportunity Intelligence &amp; Capital Advisory</div>
+    <h1 class="hero-headline">Real estate capital opportunities, identified before they become obvious.</h1>
+    <p class="hero-subheadline">M.E. Crestwell Capital helps investors, brokers, lenders, advisors, and property owners uncover strategic financing opportunities, evaluate capital events, and package real estate opportunities for action.</p>
+    <p class="hero-trust">Powered by CrestwellIQ&trade;, our proprietary Opportunity Intelligence platform.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="openModal('strategy')">Book an Opportunity Strategy Call <span class="btn-arrow">&rarr;</span></button>
+      <a href="#iq-showcase" class="btn-secondary">Explore CrestwellIQ&trade;</a>
+    </div>
+    <p class="hero-micro">For multifamily owners, commercial brokers, capital partners, and strategic real estate investors.</p>
+  </div>
+  <div class="hero-visual">
+    <div class="dashboard-mockup">
+      <div class="dashboard-header">
+        <div class="dashboard-title"><span class="dot"></span> CrestwellIQ&trade; Dashboard</div>
+        <div class="dashboard-dots"><span></span><span></span><span></span></div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dash-cell">
+          <div class="dash-cell-label">Opportunities</div>
+          <div class="dash-cell-value gold">147</div>
+          <div class="dash-cell-sub">Active pipeline</div>
+        </div>
+        <div class="dash-cell">
+          <div class="dash-cell-label">Funding Potential</div>
+          <div class="dash-cell-value green">$24.8M</div>
+          <div class="dash-cell-sub">Estimated total</div>
+        </div>
+        <div class="dash-cell">
+          <div class="dash-cell-label">Capital Events</div>
+          <div class="dash-cell-value">38</div>
+          <div class="dash-cell-sub">Detected this month</div>
+        </div>
+        <div class="dash-cell">
+          <div class="dash-cell-label">Confidence</div>
+          <div class="dash-cell-value gold">87%</div>
+          <div class="dash-cell-sub">Avg. score</div>
+        </div>
+      </div>
+      <div class="dashboard-bar">
+        <div class="bar-row">
+          <span class="bar-label">Refinance</span>
+          <div class="bar-track"><div class="bar-fill gold" style="width:78%"></div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Bridge</span>
+          <div class="bar-track"><div class="bar-fill green" style="width:62%"></div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">DSCR</span>
+          <div class="bar-track"><div class="bar-fill blue" style="width:45%"></div></div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Cash-Out</span>
+          <div class="bar-track"><div class="bar-fill gold" style="width:53%"></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Floating cards -->
+    <div class="float-card float-card-1">
+      <div class="float-card-label">Funding Potential</div>
+      <div class="float-card-value gold">$1.2M</div>
+      <div class="float-card-status"><span class="pulse-dot"></span> High confidence</div>
+    </div>
+    <div class="float-card float-card-2">
+      <div class="float-card-label">Capital Event</div>
+      <div class="float-card-value green">Detected</div>
+      <div class="float-card-status"><span class="pulse-dot"></span> Refinance opportunity</div>
+    </div>
+    <div class="float-card float-card-3">
+      <div class="float-card-label">Report Status</div>
+      <div class="float-card-value">Ready</div>
+    </div>
+  </div>
+</div>
+<div class="scroll-cue">
+  <span>Scroll to see the intelligence layer</span>
+  <div class="scroll-line"></div>
+</div>
+</section>
+
+<!-- ===== SECTION 2: MARKET REALITY ===== -->
+<section class="market-reality section-padding" id="market-reality">
+<div class="market-reality-bg"></div>
+<div class="container" style="position:relative;z-index:1">
+  <div class="section-label reveal">The Market Reality</div>
+  <h2 class="section-headline reveal reveal-delay-1">The opportunity is often already there. The challenge is knowing where to look.</h2>
+  <p class="section-body reveal reveal-delay-2">Real estate capital decisions are rarely triggered by one data point. They emerge from patterns: ownership history, equity position, debt structure, property condition, market timing, and borrower intent.</p>
+  <div class="audience-grid">
+    <div class="audience-card reveal reveal-delay-1">
+      <div class="audience-card-title">Property Owners</div>
+      <h3>Capital may be sitting inside the asset.</h3>
+      <p>Owners may have equity, refinancing potential, expansion capacity, or exit options they have not fully evaluated.</p>
+    </div>
+    <div class="audience-card reveal reveal-delay-2">
+      <div class="audience-card-title">Commercial Brokers</div>
+      <h3>Past clients can become new capital conversations.</h3>
+      <p>A buyer who is not ready to sell may still need refinancing, acquisition capital, renovation funds, or portfolio strategy.</p>
+    </div>
+    <div class="audience-card reveal reveal-delay-3">
+      <div class="audience-card-title">Lenders</div>
+      <h3>Better-prepared opportunities reduce wasted review time.</h3>
+      <p>Structured reports, source attribution, product fit, and opportunity rationale help capital partners review files with greater context.</p>
+    </div>
+    <div class="audience-card reveal reveal-delay-4">
+      <div class="audience-card-title">Investors</div>
+      <h3>The asset is only part of the story.</h3>
+      <p>Opportunity becomes clearer when ownership, financing, market behavior, and capital strategy are evaluated together.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== SECTION 3: PROCESS ===== -->
+<section class="process-section section-padding" id="process">
+<div class="container">
+  <div class="section-label reveal">The Crestwell Process</div>
+  <h2 class="section-headline reveal reveal-delay-1">We identify, evaluate, package, and connect real estate capital opportunities.</h2>
+  <div class="process-timeline reveal reveal-delay-2">
+    <div class="process-line"><div class="process-line-fill" id="processLineFill"></div></div>
+    <div class="process-step" data-step="1">
+      <div class="process-node">01</div>
+      <h3>Identify</h3>
+      <p>We surface properties, owners, and portfolio situations that may indicate an upcoming capital event.</p>
+    </div>
+    <div class="process-step" data-step="2">
+      <div class="process-node">02</div>
+      <h3>Evaluate</h3>
+      <p>We analyze ownership, equity, debt, property, distress, and market signals through a structured intelligence framework.</p>
+    </div>
+    <div class="process-step" data-step="3">
+      <div class="process-node">03</div>
+      <h3>Package</h3>
+      <p>We convert opportunity intelligence into executive reports, referral packages, and presentation-ready materials.</p>
+    </div>
+    <div class="process-step" data-step="4">
+      <div class="process-node">04</div>
+      <h3>Connect</h3>
+      <p>We introduce qualified opportunities to aligned capital partners when strategy, intent, and readiness are clear.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== SECTION 4: CRESTWELLIQ SHOWCASE ===== -->
+<section class="iq-showcase section-padding" id="iq-showcase">
+<div class="container">
+  <div class="section-label reveal">Powered by CrestwellIQ&trade;</div>
+  <h2 class="section-headline reveal reveal-delay-1">The operating system behind Opportunity Intelligence.</h2>
+  <p class="section-body reveal reveal-delay-2">CrestwellIQ&trade; transforms market intelligence into structured opportunity analysis. The platform supports search strategy, scoring, capital-event classification, reporting, presentation generation, and referral workflow tracking.</p>
+  <div class="iq-layout">
+    <div class="iq-features reveal">
+      <div class="iq-feature active" data-screen="search-coach">
+        <h4>Search Coach</h4>
+        <p>Recommends market search strategies based on financing objectives and opportunity profiles.</p>
+      </div>
+      <div class="iq-feature" data-screen="scoring">
+        <h4>Opportunity Scoring</h4>
+        <p>Prioritizes opportunities by funding potential, product fit, confidence, and risk indicators.</p>
+      </div>
+      <div class="iq-feature" data-screen="classification">
+        <h4>Capital Event Classification</h4>
+        <p>Identifies likely financing pathways including refinance, cash-out, bridge, DSCR, and multifamily funding.</p>
+      </div>
+      <div class="iq-feature" data-screen="packaging">
+        <h4>Opportunity Packaging&trade;</h4>
+        <p>Generates executive reports, referral packages, and presentation-ready summaries.</p>
+      </div>
+      <div class="iq-feature" data-screen="audit">
+        <h4>Audit Trail</h4>
+        <p>Tracks reports, approvals, referrals, and decision history to support continuous refinement.</p>
+      </div>
+    </div>
+    <div class="iq-visual reveal reveal-delay-2">
+      <div class="iq-screen">
+        <div class="iq-screen-bar"><span></span><span></span><span></span></div>
+        <div class="iq-screen-content" id="iqScreenContent">
+          <div class="iq-screen-title"><span class="dot"></span> Search Coach</div>
+          <div class="iq-mock-card">
+            <div class="iq-mock-card-title">Strategy Recommendation</div>
+            <div class="iq-mock-row"><div class="iq-mock-block" style="width:80%;background:rgba(214,176,75,0.2)"></div></div>
+            <div class="iq-mock-row" style="margin-top:8px"><div class="iq-mock-block" style="width:60%;background:rgba(255,255,255,0.06)"></div></div>
+          </div>
+          <div class="iq-mock-card">
+            <div class="iq-mock-card-title">Market Parameters</div>
+            <div class="iq-mock-row"><div class="iq-mock-block" style="width:45%;background:rgba(47,143,107,0.2)"></div><div class="iq-mock-block" style="width:35%;background:rgba(214,176,75,0.15)"></div></div>
+            <div class="iq-mock-row" style="margin-top:8px"><div class="iq-mock-block" style="width:70%;background:rgba(255,255,255,0.06)"></div></div>
+          </div>
+          <div class="iq-mock-card">
+            <div class="iq-mock-card-title">Signal Layers</div>
+            <div class="iq-mock-row"><div class="iq-mock-block" style="width:90%;background:rgba(214,176,75,0.12)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== SECTION 5: METHOD ===== -->
+<section class="method-section section-padding" id="method">
+<div class="container">
+  <div class="section-label reveal">The Method</div>
+  <h2 class="section-headline reveal reveal-delay-1">Opportunity Intelligence begins with signals.</h2>
+  <p class="section-body reveal reveal-delay-2">Every opportunity is evaluated through a structured framework designed to identify capital-event potential before a transaction becomes active.</p>
+  <div class="method-visual reveal reveal-delay-3">
+    <div class="pentagon-wrapper" id="pentagonWrapper">
+      <svg class="signal-lines" viewBox="0 0 560 560" id="signalSvg">
+        <line x1="280" y1="80" x2="280" y2="250" id="line1"/>
+        <line x1="470" y1="210" x2="320" y2="270" id="line2"/>
+        <line x1="420" y1="420" x2="310" y2="310" id="line3"/>
+        <line x1="140" y1="420" x2="250" y2="310" id="line4"/>
+        <line x1="90" y1="210" x2="240" y2="270" id="line5"/>
+      </svg>
+      <div class="pentagon-center">
+        <div class="pentagon-center-label">Capital Event</div>
+        <div class="pentagon-center-value" id="pentagonCenter">Potential</div>
+      </div>
+      <div class="signal-pillar pillar-1" data-pillar="1">
+        <div class="signal-icon">O</div>
+        <h4>Ownership Signals</h4>
+        <p>Entity structure, ownership duration, absentee status, portfolio behavior.</p>
+      </div>
+      <div class="signal-pillar pillar-2" data-pillar="2">
+        <div class="signal-icon">F</div>
+        <h4>Finance Signals</h4>
+        <p>Equity position, LTV, mortgage balance, debt structure, liquidity potential.</p>
+      </div>
+      <div class="signal-pillar pillar-3" data-pillar="3">
+        <div class="signal-icon">P</div>
+        <h4>Property Signals</h4>
+        <p>Asset class, unit profile, condition, income potential, value-add characteristics.</p>
+      </div>
+      <div class="signal-pillar pillar-4" data-pillar="4">
+        <div class="signal-icon">D</div>
+        <h4>Distress Signals</h4>
+        <p>Tax delinquency, foreclosure indicators, liens, vacancy, failed listings.</p>
+      </div>
+      <div class="signal-pillar pillar-5" data-pillar="5">
+        <div class="signal-icon">M</div>
+        <h4>Market Signals</h4>
+        <p>MLS behavior, pricing movement, local demand, comparable activity, liquidity.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== SECTION 6: SERVICES ===== -->
+<section class="services-section section-padding" id="services">
+<div class="container">
+  <div class="section-label reveal">Advisory Services</div>
+  <h2 class="section-headline reveal reveal-delay-1">Services built around real estate capital opportunities.</h2>
+  <p class="section-body reveal reveal-delay-2">Our work is designed for property owners, brokers, investors, advisors, and capital partners who need clarity before committing time, resources, or relationships.</p>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <h3>Opportunity Intelligence Review</h3>
+      <p class="desc">Single-property analysis for owners, brokers, investors, or lenders seeking clarity on potential financing strategies.</p>
+      <ul class="service-deliverables">
+        <li>Opportunity summary</li>
+        <li>Funding potential</li>
+        <li>Capital event analysis</li>
+        <li>Recommended next steps</li>
+      </ul>
+      <a href="#" class="service-cta" onclick="event.preventDefault();openModal('property')">Request a Property Review <span class="arrow">&rarr;</span></a>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <h3>Portfolio Opportunity Review</h3>
+      <p class="desc">Portfolio-level analysis designed to identify refinance, cash-out, acquisition, bridge, or watchlist opportunities across multiple assets.</p>
+      <ul class="service-deliverables">
+        <li>Top opportunity ranking</li>
+        <li>Capital strategy summary</li>
+        <li>Owner profile notes</li>
+        <li>Priority outreach recommendations</li>
+      </ul>
+      <a href="#" class="service-cta" onclick="event.preventDefault();openModal('property')">Submit a Portfolio <span class="arrow">&rarr;</span></a>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <h3>Capital Advisory Consultation</h3>
+      <p class="desc">Strategic consultation for property owners and investors exploring capital options, portfolio growth, equity extraction, or refinancing strategy.</p>
+      <ul class="service-deliverables">
+        <li>Capital strategy call</li>
+        <li>Document checklist</li>
+        <li>Financing pathway review</li>
+        <li>Referral readiness assessment</li>
+      </ul>
+      <a href="#" class="service-cta" onclick="event.preventDefault();openModal('strategy')">Book a Strategy Call <span class="arrow">&rarr;</span></a>
+    </div>
+    <div class="service-card reveal reveal-delay-4">
+      <h3>Capital Partner Introduction</h3>
+      <p class="desc">Qualified opportunities may be introduced to trusted lending or capital partners aligned with the opportunity profile.</p>
+      <ul class="service-deliverables">
+        <li>Referral package</li>
+        <li>Executive summary</li>
+        <li>Product fit notes</li>
+        <li>Human-reviewed submission</li>
+      </ul>
+      <a href="#" class="service-cta" onclick="event.preventDefault();openModal('strategy')">Discuss Partnership <span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== SECTION 7: PARTNER ECOSYSTEM ===== -->
+<section class="partners-section section-padding" id="partners">
+<div class="container">
+  <div class="partners-layout">
+    <div class="partners-sticky">
+      <div class="section-label reveal">Partner Ecosystem</div>
+      <h2 class="section-headline reveal reveal-delay-1">Built for the professionals who already influence capital decisions.</h2>
+      <p class="section-body reveal reveal-delay-2">The strongest opportunities often begin inside existing relationships. M.E. Crestwell Capital helps partners turn insight into strategic capital conversations.</p>
+      <div class="partners-cta reveal reveal-delay-3">
+        <button class="btn-secondary" onclick="openModal('strategy')">Become a Strategic Referral Partner <span class="btn-arrow">&rarr;</span></button>
+      </div>
+    </div>
+    <div class="partner-rows reveal">
+      <div class="partner-row">
+        <h4>Commercial Brokers</h4>
+        <p>Re-engage past buyers and investors with meaningful financing conversations.</p>
+        <div class="how-help">We help you identify capital events in your existing client book.</div>
+      </div>
+      <div class="partner-row">
+        <h4>Property Managers</h4>
+        <p>Identify owners who may need renovation capital, refinance options, or portfolio strategy.</p>
+        <div class="how-help">We surface capital opportunities within managed portfolios.</div>
+      </div>
+      <div class="partner-row">
+        <h4>CPAs &amp; Advisors</h4>
+        <p>Support clients navigating liquidity, tax planning, expansion, or succession considerations.</p>
+        <div class="how-help">We provide opportunity intelligence to complement financial planning.</div>
+      </div>
+      <div class="partner-row">
+        <h4>Attorneys</h4>
+        <p>Recognize capital events tied to estate, probate, partnership, or distress situations.</p>
+        <div class="how-help">We identify financing pathways relevant to legal transitions.</div>
+      </div>
+      <div class="partner-row">
+        <h4>Lenders</h4>
+        <p>Receive better-prepared opportunities organized around product fit and borrower intent.</p>
+        <div class="how-help">We deliver structured referral packages aligned with your lending criteria.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== SECTION 8: OPPORTUNITY PACKAGING ===== -->
+<section class="packaging-section section-padding" id="packaging">
+<div class="container">
+  <div class="section-label reveal">Opportunity Packaging&trade;</div>
+  <h2 class="section-headline reveal reveal-delay-1">From raw property data to capital-ready packages.</h2>
+  <p class="section-body reveal reveal-delay-2">CrestwellIQ&trade; helps convert evaluated opportunities into executive summaries, referral packages, and presentation-ready materials for owners, investors, brokers, and capital partners.</p>
+  <div class="packaging-visual reveal reveal-delay-3">
+    <div class="report-stack">
+      <div class="report-card report-card-1">
+        <div class="report-card-icon">&#9670;</div>
+        <h4>Executive Opportunity Report</h4>
+        <p>For decision-makers who need a concise view of the asset, signal logic, funding potential, risks, and next steps.</p>
+      </div>
+      <div class="report-card report-card-2">
+        <div class="report-card-icon">&#9654;</div>
+        <h4>Referral Package</h4>
+        <p>For capital partners who need structured context before advancing to formal review.</p>
+      </div>
+      <div class="report-card report-card-3">
+        <div class="report-card-icon">&#9632;</div>
+        <h4>Presentation Summary</h4>
+        <p>For investor, lender, or stakeholder conversations where the opportunity needs to be communicated clearly.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== SECTION 9: FOUNDER ===== -->
+<section class="founder-section section-padding" id="about">
+<div class="container">
+  <div class="section-label reveal">Founder</div>
+  <div class="founder-layout">
+    <div class="founder-visual reveal">
+      <div class="founder-portrait">
+        <span class="founder-portrait-placeholder">ME</span>
+        <div class="founder-play" aria-label="Watch video">
+          <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M4 2l10 6-10 6V2z"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="founder-copy reveal reveal-delay-1">
+      <h2>Built by a systems strategist with a capital vision.</h2>
+      <p class="founder-text">Maxine Ebegbuzie is the Managing Partner of M.E. Crestwell Capital, Founder and CEO of Max Mobile Solutions, and creator of CrestwellIQ&trade;.</p>
+      <p class="founder-text">Her work sits at the intersection of technology, opportunity intelligence, automation, business strategy, and real estate capital.</p>
+      <p class="founder-text">Recognized as Tech Woman of the Year by WEtech Alliance in 2022, Maxine builds systems that help organizations identify opportunities, automate decisions, and create leverage.</p>
+      <blockquote class="founder-quote">&ldquo;Opportunity becomes easier to act on when the right information is organized clearly.&rdquo;</blockquote>
+      <a href="#" class="btn-secondary">Learn More About Maxine <span class="btn-arrow">&rarr;</span></a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== SECTION 10: REAL WORLD APPLICATION ===== -->
+<section class="realworld-section section-padding" id="realworld">
+<div class="container">
+  <div class="section-label reveal">Real World Application</div>
+  <h2 class="section-headline reveal reveal-delay-1" style="text-align:center;margin-left:auto;margin-right:auto">Opportunity Intelligence applied beyond theory.</h2>
+  <div class="realworld-card reveal reveal-delay-2">
+    <h3>Capital strategy applied to a live acquisition</h3>
+    <p>M.E. Crestwell Capital applies opportunity-first thinking to its own investment activity. In 2023, Maxine identified and acquired a deeply discounted residential asset for approximately $25,000. Current third-party valuation models estimate the property above $96,000, with additional value-add improvements underway.</p>
+    <div class="realworld-stat">
+      <span class="val">~$25K</span>
+      <span class="label">Acquisition</span>
+      <span style="margin:0 16px;color:var(--text-muted)">&rarr;</span>
+      <span class="val">$96K+</span>
+      <span class="label">Current Valuation</span>
+    </div>
+    <p>The lesson is consistent: opportunity appears when timing, asset value, ownership context, and capital strategy align.</p>
+  </div>
+</div>
+</section>
+
+<!-- ===== SECTION 11: INSIGHTS ===== -->
+<section class="insights-section section-padding" id="insights">
+<div class="container">
+  <div class="section-label reveal">Insights</div>
+  <h2 class="section-headline reveal reveal-delay-1">Research and perspective on real estate capital opportunities.</h2>
+  <p class="section-body reveal reveal-delay-2">Explore frameworks, market observations, and strategic insights on real estate capital, multifamily finance, portfolio strategy, and Opportunity Intelligence.</p>
+  <div class="insights-grid reveal reveal-delay-3">
+    <a href="/blog" class="insight-featured">
+      <div class="insight-featured-img"><span>Featured Insight</span></div>
+      <div class="insight-featured-body">
+        <h3>The 5 D&rsquo;s of Opportunity Investing</h3>
+        <p>A framework for understanding how death, divorce, disease, displacement, and debt create capital events that signal real estate opportunity.</p>
+        <span class="read-link">Read Article &rarr;</span>
+      </div>
+    </a>
+    <div class="insight-stack">
+      <a href="/blog" class="insight-card">
+        <h4>Understanding Capital Events</h4>
+        <p>What triggers a capital event and how to recognize one early.</p>
+      </a>
+      <a href="/blog" class="insight-card">
+        <h4>How Lenders Evaluate DSCR</h4>
+        <p>The metrics and criteria behind DSCR lending decisions.</p>
+      </a>
+      <a href="/blog" class="insight-card">
+        <h4>Why Equity Alone Does Not Equal Opportunity</h4>
+        <p>The multi-signal approach to evaluating real estate capital.</p>
+      </a>
+      <a href="/blog" class="insight-card">
+        <h4>How Brokers Can Revive Dormant Investor Relationships</h4>
+        <p>Turning past transactions into new capital conversations.</p>
+      </a>
+    </div>
+  </div>
+  <div class="insights-cta reveal">
+    <a href="/blog" class="btn-secondary">Read the Latest Insights <span class="btn-arrow">&rarr;</span></a>
+  </div>
+</div>
+</section>
+
+<!-- ===== SECTION 12: FINAL CTA ===== -->
+<section class="final-cta" id="contact">
+<div class="final-cta-bg"></div>
+<div class="final-cta-lines"></div>
+<div class="container">
+  <h2 class="reveal">Ready to uncover the capital opportunities hiding in plain sight?</h2>
+  <p class="subheadline reveal reveal-delay-1">Whether you are a broker, investor, lender, advisor, or property owner, M.E. Crestwell Capital can help identify the next strategic capital conversation.</p>
+  <div class="final-cta-buttons reveal reveal-delay-2">
+    <button class="btn-primary" onclick="openModal('strategy')">Book an Opportunity Strategy Call <span class="btn-arrow">&rarr;</span></button>
+    <button class="btn-secondary" onclick="openModal('property')">Submit a Property for Review <span class="btn-arrow">&rarr;</span></button>
+  </div>
+  <p class="microcopy reveal reveal-delay-3">All opportunities are reviewed before any referral or capital partner introduction is made.</p>
+</div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+<div class="container">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="assets/images/logo-mecrestwell.png" alt="M.E. Crestwell Capital" height="36">
+      <p>Opportunity Intelligence &amp; Capital Advisory<br>Powered by CrestwellIQ&trade;</p>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 100 12.324 6.162 6.162 0 100-12.324zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405a1.441 1.441 0 11-2.88 0 1.441 1.441 0 012.88 0z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-links-title">Navigation</div>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#iq-showcase">CrestwellIQ&trade;</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#partners">Partners</a></li>
+        <li><a href="/blog">Insights</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <div class="footer-links-title">Company</div>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#" onclick="event.preventDefault();openModal('strategy')">Book a Call</a></li>
+        <li><a href="#" onclick="event.preventDefault();openModal('property')">Submit Property</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-disclaimer">M.E. Crestwell Capital provides opportunity intelligence and capital advisory support. Reports and recommendations are informational and preliminary. All financing decisions are subject to independent underwriting, lender review, borrower qualification, and applicable compliance requirements.</p>
+    <p class="footer-copyright">&copy; 2026 M.E. Crestwell Capital LLC. All rights reserved.</p>
+  </div>
+</div>
+</footer>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 3l6 6H2z"/></svg>
+</button>
+
+<!-- ===== STRATEGY CALL MODAL ===== -->
+<div class="modal-overlay" id="strategyModal">
+<div class="modal" style="position:relative">
+  <button class="modal-close" onclick="closeModal('strategy')" aria-label="Close">&times;</button>
+  <h2>Request a Strategy Call</h2>
+  <p class="modal-sub">Tell us about your goals and we will connect you with the right conversation.</p>
+  <form onsubmit="handleSubmit(event,'strategy')">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="s-name">Name</label>
+        <input class="form-input" id="s-name" type="text" placeholder="Full name" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="s-email">Email</label>
+        <input class="form-input" id="s-email" type="email" placeholder="you@example.com" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="s-phone">Phone</label>
+        <input class="form-input" id="s-phone" type="tel" placeholder="(555) 000-0000">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="s-role">Role</label>
+        <select class="form-select" id="s-role" required>
+          <option value="">Select your role</option>
+          <option>Property Owner</option>
+          <option>Investor</option>
+          <option>Broker</option>
+          <option>Lender</option>
+          <option>Advisor</option>
+          <option>Property Manager</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="s-interest">Interest</label>
+      <select class="form-select" id="s-interest">
+        <option value="">What are you interested in?</option>
+        <option>Single Property Review</option>
+        <option>Portfolio Review</option>
+        <option>Capital Partner Introduction</option>
+        <option>Broker Partnership</option>
+        <option>Lender Partnership</option>
+        <option>Speaking / Training</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="s-message">Message</label>
+      <textarea class="form-textarea" id="s-message" placeholder="Tell us briefly about your situation or goals..."></textarea>
+    </div>
+    <div class="form-submit">
+      <button type="submit" class="btn-primary" id="strategySubmitBtn">
+        <span>Request Strategy Call</span>
+        <span class="btn-arrow">&rarr;</span>
+        <span class="btn-loading"></span>
+      </button>
+    </div>
+  </form>
+</div>
+</div>
+
+<!-- ===== SUBMIT PROPERTY MODAL ===== -->
+<div class="modal-overlay" id="propertyModal">
+<div class="modal" style="position:relative">
+  <button class="modal-close" onclick="closeModal('property')" aria-label="Close">&times;</button>
+  <h2>Submit a Property for Review</h2>
+  <p class="modal-sub">Provide details about the property and we will evaluate it for capital opportunity potential.</p>
+  <form onsubmit="handleSubmit(event,'property')">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="p-name">Name</label>
+        <input class="form-input" id="p-name" type="text" placeholder="Full name" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="p-email">Email</label>
+        <input class="form-input" id="p-email" type="email" placeholder="you@example.com" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="p-phone">Phone</label>
+        <input class="form-input" id="p-phone" type="tel" placeholder="(555) 000-0000">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="p-type">Property Type</label>
+        <select class="form-select" id="p-type">
+          <option value="">Select type</option>
+          <option>Multifamily</option>
+          <option>Commercial</option>
+          <option>Mixed Use</option>
+          <option>Residential</option>
+          <option>Industrial</option>
+          <option>Land</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="p-address">Property Address</label>
+      <input class="form-input" id="p-address" type="text" placeholder="Full property address" required>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="p-value">Estimated Value</label>
+        <input class="form-input" id="p-value" type="text" placeholder="$000,000">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="p-debt">Current Debt (if known)</label>
+        <input class="form-input" id="p-debt" type="text" placeholder="$000,000">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="p-goal">Ownership Goal</label>
+      <textarea class="form-textarea" id="p-goal" placeholder="What are you looking to accomplish with this property?"></textarea>
+    </div>
+    <div class="form-submit">
+      <button type="submit" class="btn-primary" id="propertySubmitBtn">
+        <span>Submit for Review</span>
+        <span class="btn-arrow">&rarr;</span>
+        <span class="btn-loading"></span>
+      </button>
+    </div>
+  </form>
+</div>
+</div>
+
+<script>
+// ===== MOBILE MENU =====
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', mobileMenu.classList.contains('open'));
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+function closeMobile() {
+  hamburger.classList.remove('active');
+  mobileMenu.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+// ===== SCROLL REVEAL =====
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => revealObserver.observe(el));
+
+// ===== BACK TO TOP =====
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backToTop.classList.toggle('visible', window.scrollY > 600);
+}, { passive: true });
+
+// ===== PROCESS TIMELINE =====
+const processSteps = document.querySelectorAll('.process-step');
+const processLineFill = document.getElementById('processLineFill');
+const processObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const step = parseInt(entry.target.dataset.step);
+      entry.target.classList.add('active');
+      if (processLineFill) {
+        const pct = (step / processSteps.length) * 100;
+        processLineFill.style.width = Math.max(parseFloat(processLineFill.style.width || 0), pct) + '%';
+      }
+    }
+  });
+}, { threshold: 0.5 });
+processSteps.forEach(s => processObserver.observe(s));
+
+// ===== IQ FEATURE TOGGLE =====
+const iqFeatures = document.querySelectorAll('.iq-feature');
+const iqScreenContent = document.getElementById('iqScreenContent');
+const screenData = {
+  'search-coach': { title: 'Search Coach', cards: [
+    { label: 'Strategy Recommendation', bars: [{ w: '80%', c: 'rgba(214,176,75,0.2)' }, { w: '60%', c: 'rgba(255,255,255,0.06)' }] },
+    { label: 'Market Parameters', bars: [{ w: '45%', c: 'rgba(47,143,107,0.2)' }, { w: '35%', c: 'rgba(214,176,75,0.15)' }] },
+    { label: 'Signal Layers', bars: [{ w: '90%', c: 'rgba(214,176,75,0.12)' }] }
+  ]},
+  'scoring': { title: 'Opportunity Scoring', cards: [
+    { label: 'Funding Potential', bars: [{ w: '87%', c: 'rgba(47,143,107,0.25)' }] },
+    { label: 'Product Fit', bars: [{ w: '72%', c: 'rgba(214,176,75,0.2)' }] },
+    { label: 'Confidence Score', bars: [{ w: '91%', c: 'rgba(47,143,107,0.3)' }] },
+    { label: 'Risk Indicators', bars: [{ w: '34%', c: 'rgba(184,71,71,0.2)' }] }
+  ]},
+  'classification': { title: 'Capital Event Classification', cards: [
+    { label: 'Refinance Pathway', bars: [{ w: '78%', c: 'rgba(214,176,75,0.2)' }] },
+    { label: 'Bridge Pathway', bars: [{ w: '45%', c: 'rgba(214,176,75,0.15)' }] },
+    { label: 'DSCR Pathway', bars: [{ w: '62%', c: 'rgba(47,143,107,0.2)' }] },
+    { label: 'Cash-Out Pathway', bars: [{ w: '55%', c: 'rgba(214,176,75,0.18)' }] }
+  ]},
+  'packaging': { title: 'Opportunity Packaging™', cards: [
+    { label: 'Executive Report', bars: [{ w: '100%', c: 'rgba(214,176,75,0.2)' }] },
+    { label: 'Referral Package', bars: [{ w: '85%', c: 'rgba(47,143,107,0.2)' }] },
+    { label: 'Presentation Summary', bars: [{ w: '70%', c: 'rgba(214,176,75,0.15)' }] }
+  ]},
+  'audit': { title: 'Audit Trail', cards: [
+    { label: 'Reports Generated', bars: [{ w: '65%', c: 'rgba(214,176,75,0.15)' }] },
+    { label: 'Approvals', bars: [{ w: '40%', c: 'rgba(47,143,107,0.2)' }] },
+    { label: 'Referrals Sent', bars: [{ w: '55%', c: 'rgba(214,176,75,0.2)' }] },
+    { label: 'Decision Log', bars: [{ w: '80%', c: 'rgba(255,255,255,0.06)' }] }
+  ]}
+};
+iqFeatures.forEach(f => {
+  f.addEventListener('click', () => {
+    iqFeatures.forEach(ff => ff.classList.remove('active'));
+    f.classList.add('active');
+    const key = f.dataset.screen;
+    const data = screenData[key];
+    if (!data) return;
+    let html = `<div class="iq-screen-title"><span class="dot"></span> ${data.title}</div>`;
+    data.cards.forEach(card => {
+      html += `<div class="iq-mock-card"><div class="iq-mock-card-title">${card.label}</div>`;
+      card.bars.forEach(bar => {
+        html += `<div class="iq-mock-row" style="margin-top:8px"><div class="iq-mock-block" style="width:${bar.w};background:${bar.c}"></div></div>`;
+      });
+      html += `</div>`;
+    });
+    iqScreenContent.innerHTML = html;
+  });
+});
+
+// ===== PENTAGON / METHOD ANIMATION =====
+const methodSection = document.getElementById('method');
+const pillars = document.querySelectorAll('.signal-pillar');
+const signalLines = document.querySelectorAll('.signal-lines line');
+const pentagonCenter = document.getElementById('pentagonCenter');
+let methodAnimated = false;
+const methodObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !methodAnimated) {
+      methodAnimated = true;
+      pillars.forEach((p, i) => {
+        setTimeout(() => {
+          p.classList.add('lit');
+          if (signalLines[i]) signalLines[i].classList.add('lit');
+          if (i === pillars.length - 1) {
+            setTimeout(() => pentagonCenter.classList.add('glow'), 400);
+          }
+        }, i * 500);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+if (methodSection) methodObserver.observe(methodSection);
+
+// ===== MODALS =====
+function openModal(type) {
+  const id = type === 'strategy' ? 'strategyModal' : 'propertyModal';
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(type) {
+  const id = type === 'strategy' ? 'strategyModal' : 'propertyModal';
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => {
+      m.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  }
+});
+function handleSubmit(e, type) {
+  e.preventDefault();
+  const btnId = type === 'strategy' ? 'strategySubmitBtn' : 'propertySubmitBtn';
+  const btn = document.getElementById(btnId);
+  const textSpan = btn.querySelector('span:first-child');
+  const arrowSpan = btn.querySelector('.btn-arrow');
+  const loadingSpan = btn.querySelector('.btn-loading');
+  textSpan.style.display = 'none';
+  arrowSpan.style.display = 'none';
+  loadingSpan.style.display = 'inline-block';
+  btn.disabled = true;
+  setTimeout(() => {
+    loadingSpan.style.display = 'none';
+    textSpan.textContent = 'Submitted Successfully';
+    textSpan.style.display = 'inline';
+    btn.style.background = 'var(--success-green)';
+    setTimeout(() => {
+      closeModal(type);
+      textSpan.textContent = type === 'strategy' ? 'Request Strategy Call' : 'Submit for Review';
+      arrowSpan.style.display = 'inline-block';
+      btn.disabled = false;
+      btn.style.background = '';
+      e.target.reset();
+    }, 1800);
+  }, 1500);
+}
+
+// ===== LAZY LOAD IMAGES =====
+if ('IntersectionObserver' in window) {
+  const lazyImages = document.querySelectorAll('img[data-src]');
+  const imgObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const img = entry.target;
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+        imgObserver.unobserve(img);
+      }
+    });
+  });
+  lazyImages.forEach(img => imgObserver.observe(img));
+}
+</script>
+</body>
+</html>
