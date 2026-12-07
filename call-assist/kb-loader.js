@@ -3,6 +3,20 @@ const path = require('path');
 
 let knowledgeBase = '';
 
+function collectMdFiles(dir) {
+  const results = [];
+  if (!fs.existsSync(dir)) return results;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectMdFiles(full));
+    } else if (entry.isFile() && entry.name.endsWith('.md')) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
 async function loadKnowledgeBase() {
   const kbDir = path.join(__dirname, 'knowledge-base');
 
@@ -12,16 +26,16 @@ async function loadKnowledgeBase() {
     return 0;
   }
 
-  const files = fs.readdirSync(kbDir).filter(f => f.endsWith('.md'));
+  const files = collectMdFiles(kbDir);
   if (files.length === 0) {
     console.warn('⚠  No .md files in knowledge-base/');
     return 0;
   }
 
-  const sections = files.map(file => {
-    const content = fs.readFileSync(path.join(kbDir, file), 'utf-8').trim();
-    const name = path.basename(file, '.md').replace(/-/g, ' ');
-    return `### ${name}\n\n${content}`;
+  const sections = files.map(filePath => {
+    const content = fs.readFileSync(filePath, 'utf-8').trim();
+    const rel = path.relative(kbDir, filePath).replace(/\\/g, '/');
+    return `### ${rel}\n\n${content}`;
   });
 
   knowledgeBase = sections.join('\n\n---\n\n');
