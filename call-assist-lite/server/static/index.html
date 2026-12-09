@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MMS Live Call Assist</title>
+<style>
+:root {
+  --bg:      #0d1117;
+  --bg2:     #161b22;
+  --bg3:     #21262d;
+  --border:  rgba(255,255,255,.08);
+  --fg:      #e6edf3;
+  --fg2:     #8b949e;
+  --caller:  #3fb950;
+  --rep:     #58a6ff;
+  --accent:  #1f6feb;
+  --warn:    #d29922;
+  --danger:  #da3633;
+  color-scheme: dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  font-size:14px;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* ── Header ──────────────────────────────────────── */
+header{
+  background:var(--bg2);
+  border-bottom:1px solid var(--border);
+  padding:10px 20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+  flex-wrap:wrap;
+}
+.dot{
+  width:9px;height:9px;
+  border-radius:50%;
+  background:var(--fg2);
+  flex-shrink:0;
+  transition:background .3s;
+}
+.dot.recording{background:var(--danger);animation:pulse 1.4s infinite}
+.dot.paused{background:var(--warn)}
+.dot.stopped{background:var(--fg2)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.title{font-weight:700;font-size:15px;letter-spacing:-.01em}
+.status-label{font-size:12px;color:var(--fg2)}
+.controls{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+
+button{
+  padding:5px 14px;
+  border-radius:6px;
+  border:1px solid var(--border);
+  background:var(--bg3);
+  color:var(--fg);
+  cursor:pointer;
+  font-size:13px;
+  font-weight:500;
+  transition:opacity .15s,background .15s;
+}
+button:hover:not(:disabled){background:rgba(255,255,255,.07)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover:not(:disabled){opacity:.85}
+button:disabled{opacity:.35;cursor:default}
+
+/* ── Transcript area ─────────────────────────────── */
+.transcript{
+  flex:1;
+  overflow-y:auto;
+  padding:16px 20px 24px;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+.empty{
+  text-align:center;
+  color:var(--fg2);
+  margin:auto;
+  line-height:2.2;
+  font-size:13px;
+  pointer-events:none;
+}
+.empty strong{color:var(--fg)}
+.empty small{font-size:11px;opacity:.55}
+
+.seg{
+  display:flex;
+  gap:10px;
+  animation:fadein .18s ease;
+  min-width:0;
+}
+@keyframes fadein{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.seg-who{
+  flex-shrink:0;
+  width:52px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding-top:2px;
+}
+.seg-who.caller{color:var(--caller)}
+.seg-who.rep{color:var(--rep)}
+.seg-text{
+  flex:1;
+  min-width:0;
+  line-height:1.6;
+  word-wrap:break-word;
+}
+.seg-time{
+  flex-shrink:0;
+  font-size:11px;
+  color:var(--fg2);
+  padding-top:2px;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+/* ── Footer coaching panel ───────────────────────── */
+footer{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  padding:9px 20px;
+  font-size:12px;
+  color:var(--fg2);
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+footer strong{color:var(--fg)}
+.badge{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  padding:2px 6px;
+  border-radius:4px;
+  background:rgba(255,255,255,.07);
+  color:var(--fg2);
+  border:1px solid var(--border);
+}
+
+/* ── Latency chip ─────────────────────────────────── */
+.latency{
+  margin-left:auto;
+  font-size:11px;
+  color:var(--fg2);
+  font-variant-numeric:tabular-nums;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="dot" id="dot"></div>
+  <div class="title">MMS Live Call Assist</div>
+  <div class="status-label" id="status-label">Connecting…</div>
+  <div class="controls">
+    <button id="btn-start" class="primary" disabled onclick="ctrl('start')">&#9654; Start</button>
+    <button id="btn-pause" disabled onclick="togglePause()">&#9646;&#9646; Pause</button>
+    <button id="btn-stop"  disabled onclick="ctrl('stop')">&#9632; Stop</button>
+    <button onclick="clearDisplay()" title="Clear transcript display (does not affect audio)">Clear</button>
+  </div>
+</header>
+
+<div class="transcript" id="transcript">
+  <div class="empty" id="empty">
+    Press <strong>Start</strong> to begin capturing.<br>
+    <span style="color:var(--fg2)">Caller audio: Realtek loopback · Rep audio: Microphone</span><br>
+    <small>All audio is processed locally. Nothing is recorded or transmitted externally.</small>
+  </div>
+</div>
+
+<footer>
+  <strong>KB Coaching:</strong>
+  <span class="badge">Phase 1</span>
+  <span id="coaching-hint">Transcription-only mode — coaching not yet enabled</span>
+  <span class="latency" id="latency"></span>
+</footer>
+
+<script>
+'use strict';
+let ws, paused = false, lastTs = null;
+
+function connect() {
+  ws = new WebSocket('ws://127.0.0.1:8765/ws');
+  ws.onopen  = () => {};
+  ws.onclose = () => { setStatus('disconnected'); setTimeout(connect, 2000); };
+  ws.onerror = () => {};
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.type === 'status') applyStatus(m);
+    if (m.type === 'transcript') addSegment(m);
+  };
+}
+
+function applyStatus(m) {
+  const s = m.state;
+  const dot   = document.getElementById('dot');
+  const lbl   = document.getElementById('status-label');
+  const start = document.getElementById('btn-start');
+  const pause = document.getElementById('btn-pause');
+  const stop  = document.getElementById('btn-stop');
+
+  dot.className = 'dot ' + s;
+  lbl.textContent = { ready:'Ready', recording:'Recording', paused:'Paused',
+                      stopped:'Stopped', disconnected:'Reconnecting…' }[s] || s;
+
+  const ready = m.ready !== false; // default true once model loads
+  start.disabled = !ready || s === 'recording' || s === 'paused';
+  pause.disabled = s !== 'recording' && s !== 'paused';
+  stop.disabled  = s !== 'recording' && s !== 'paused';
+  paused = (s === 'paused');
+  pause.textContent = paused ? '▶ Resume' : '⏸ Pause';
+
+  if (!ready && s === 'ready') {
+    lbl.textContent = 'Loading model…';
+  }
+}
+
+function ctrl(action) {
+  fetch('/control/' + action, { method: 'POST' });
+}
+
+function togglePause() {
+  ctrl(paused ? 'resume' : 'pause');
+}
+
+function addSegment(m) {
+  const empty = document.getElementById('empty');
+  if (empty) empty.remove();
+
+  const area = document.getElementById('transcript');
+  const isCalr = m.speaker === 'CALLER';
+  const t = new Date(m.ts * 1000).toLocaleTimeString('en-US',
+    { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+  const div = document.createElement('div');
+  div.className = 'seg';
+  div.innerHTML =
+    `<div class="seg-who ${isCalr ? 'caller' : 'rep'}">${isCalr ? 'Caller' : 'Rep'}</div>` +
+    `<div class="seg-text">${esc(m.text)}</div>` +
+    `<div class="seg-time">${t}</div>`;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+
+  if (lastTs !== null) {
+    const lag = Math.round((m.ts - lastTs) * 1000);
+    document.getElementById('latency').textContent = `Last: ${lag} ms`;
+  }
+  lastTs = m.ts;
+}
+
+function clearDisplay() {
+  const area = document.getElementById('transcript');
+  area.innerHTML = '';
+  lastTs = null;
+  document.getElementById('latency').textContent = '';
+}
+
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (e.key === 'F9') {
+    const start = document.getElementById('btn-start');
+    const stop  = document.getElementById('btn-stop');
+    if (!start.disabled) ctrl('start');
+    else if (!stop.disabled) ctrl('stop');
+  }
+  if (e.key === 'F10') togglePause();
+});
+
+connect();
+</script>
+</body>
+</html>
