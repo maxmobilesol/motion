@@ -1,9 +1,9 @@
 # Hardware-confirmed 2026-12-09:
 # CPU: 12-core AMD64, Windows 11, 16.9 GB RAM
-# Loopback: "Speakers (Realtek(R) Audio) [Loopback]" → device 10
+# Loopback: "Speakers (Realtek(R) Audio) [Loopback]" → device 13 (InCh=2, 44100 Hz)
 # Microphone: Intel Smart Sound Technology Array → system default
 
-LOOPBACK_DEVICE_ID: int = 10
+LOOPBACK_DEVICE_ID: int = 13
 MICROPHONE_DEVICE_ID = None  # None = system default
 
 WHISPER_MODEL: str = "small"
