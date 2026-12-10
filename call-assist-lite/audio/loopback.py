@@ -36,7 +36,11 @@ class LoopbackAdapter(AudioCaptureAdapter):
         self._pa = pyaudio.PyAudio()
         info = self._pa.get_device_info_by_index(self._device_id)
         self._native_rate = int(info["defaultSampleRate"])
-        self._native_channels = max(1, int(info["maxInputChannels"]))
+        in_ch = int(info["maxInputChannels"])
+        out_ch = int(info["maxOutputChannels"])
+        # Loopback devices are output devices — maxInputChannels is 0;
+        # use maxOutputChannels (typically 2 for stereo speakers).
+        self._native_channels = in_ch if in_ch > 0 else max(2, out_ch)
         frames = int(self._native_rate * config.CHUNK_DURATION_MS / 1000)
         self._running = True
         self._stream = self._pa.open(
