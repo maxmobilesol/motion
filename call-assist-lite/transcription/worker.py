@@ -61,20 +61,38 @@ class TranscriptionWorker:
 
     # --- inference loop ---
 
+    # Minimum audio to accumulate before calling Whisper (reduces fragments).
+    _MIN_BUFFER_S = 1.5
+    # RMS below this is treated as silence — suppresses Whisper hallucination.
+    _ENERGY_GATE = 0.005
+
     def _run(self) -> None:
+        pending: list[np.ndarray] = []
+
         while self._running:
-            fired = self._buffer_event.wait(timeout=0.5)
+            # Wait up to 1 s for new audio; timeout forces a flush of any pending audio.
+            fired = self._buffer_event.wait(timeout=1.0)
             self._buffer_event.clear()
-            if not fired:
-                continue
 
             with self._buffer_lock:
-                if not self._buffer:
-                    continue
-                audio = np.concatenate(self._buffer)
-                self._buffer.clear()
+                if self._buffer:
+                    pending.extend(self._buffer)
+                    self._buffer.clear()
 
-            if audio.max() == 0.0:
+            if not pending:
+                continue
+
+            total_s = sum(a.shape[0] for a in pending) / config.SAMPLE_RATE
+
+            # Keep accumulating if a chunk just arrived and we don't have enough yet.
+            if fired and total_s < self._MIN_BUFFER_S:
+                continue
+
+            audio = np.concatenate(pending)
+            pending.clear()
+
+            # Energy gate: skip near-silence to suppress Whisper hallucination.
+            if float(np.sqrt(np.mean(audio ** 2))) < self._ENERGY_GATE:
                 continue
 
             segments, _ = self._model.transcribe(
@@ -82,7 +100,7 @@ class TranscriptionWorker:
                 language=config.WHISPER_LANGUAGE,
                 beam_size=1,
                 vad_filter=True,
-                vad_parameters={"min_silence_duration_ms": 300},
+                vad_parameters={"min_silence_duration_ms": 500},
             )
             for seg in segments:
                 text = seg.text.strip()
