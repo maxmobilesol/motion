@@ -135,23 +135,28 @@ async def control(action: str) -> dict:
         if _whisper_model is None:
             return {"ok": False, "error": "Model still loading — wait a moment"}
 
-        # Fresh instances so Start can be called multiple times per session
-        _caller_worker = TranscriptionWorker("CALLER", bus)
-        _rep_worker = TranscriptionWorker("REP", bus)
-        _caller_worker.share_model(_whisper_model)
-        _rep_worker.share_model(_whisper_model)
+        try:
+            # Fresh instances so Start can be called multiple times per session
+            _caller_worker = TranscriptionWorker("CALLER", bus)
+            _rep_worker = TranscriptionWorker("REP", bus)
+            _caller_worker.share_model(_whisper_model)
+            _rep_worker.share_model(_whisper_model)
 
-        _loopback = LoopbackAdapter()
-        _microphone = MicrophoneAdapter()
+            _loopback = LoopbackAdapter()
+            _microphone = MicrophoneAdapter()
 
-        bus.add_listener(_on_segment)
-        _loopback.on_chunk = _caller_worker.enqueue
-        _microphone.on_chunk = _rep_worker.enqueue
+            bus.add_listener(_on_segment)
+            _loopback.on_chunk = _caller_worker.enqueue
+            _microphone.on_chunk = _rep_worker.enqueue
 
-        _caller_worker.start()
-        _rep_worker.start()
-        _loopback.start()
-        _microphone.start()
+            _caller_worker.start()
+            _rep_worker.start()
+            _loopback.start()
+            _microphone.start()
+        except Exception as exc:
+            import traceback
+            traceback.print_exc()
+            return {"ok": False, "error": str(exc)}
 
         _status = "recording"
         await _broadcast({"type": "status", "state": "recording"})

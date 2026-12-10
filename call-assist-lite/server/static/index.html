@@ -196,7 +196,7 @@ let ws, paused = false, lastTs = null;
 function connect() {
   ws = new WebSocket('ws://127.0.0.1:8765/ws');
   ws.onopen  = () => {};
-  ws.onclose = () => { setStatus('disconnected'); setTimeout(connect, 2000); };
+  ws.onclose = () => { applyStatus({state:'disconnected',ready:false}); setTimeout(connect, 2000); };
   ws.onerror = () => {};
   ws.onmessage = e => {
     const m = JSON.parse(e.data);
@@ -218,7 +218,7 @@ function applyStatus(m) {
                       stopped:'Stopped', disconnected:'Reconnecting…' }[s] || s;
 
   const ready = m.ready !== false; // default true once model loads
-  start.disabled = !ready || s === 'recording' || s === 'paused';
+  start.disabled = !ready || s === 'recording' || s === 'paused' || s === 'disconnected';
   pause.disabled = s !== 'recording' && s !== 'paused';
   stop.disabled  = s !== 'recording' && s !== 'paused';
   paused = (s === 'paused');
@@ -230,7 +230,17 @@ function applyStatus(m) {
 }
 
 function ctrl(action) {
-  fetch('/control/' + action, { method: 'POST' });
+  fetch('/control/' + action, { method: 'POST' })
+    .then(r => r.json())
+    .then(d => {
+      if (!d.ok) {
+        document.getElementById('status-label').textContent = 'Error: ' + (d.error || 'unknown');
+      }
+    })
+    .catch(e => {
+      document.getElementById('status-label').textContent = 'Request failed — see terminal';
+      console.error('ctrl error:', e);
+    });
 }
 
 function togglePause() {
