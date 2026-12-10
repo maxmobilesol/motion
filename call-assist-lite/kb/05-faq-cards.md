@@ -6,7 +6,7 @@ Version 0.3. Conversational adaptation of Keith coaching and the factual source 
 
 ## CARD faq-001 · What is the 3:1:3 Method?
 
-Triggers: what is 313, three one three, 3:1:3, three checks, what's the method
+Triggers: what is 313, three one three, 3:1:3, three checks, what's the method, 313 program, 313 method, three checks concept, the method, your method, what do you call it
 
 Say: "We call it the 313 Method: the potential for three checks from one client through acquisition, funding, and exit—and opportunities to repeat that as they build their portfolio."
 
@@ -56,7 +56,7 @@ Internal Boundary: Never attack another lender or claim InterCapital is always c
 
 ## CARD faq-006 · Why work with InterCapital?
 
-Triggers: why you, what makes you different, why should I
+Triggers: why you, what makes you different, why should I, what's your specialty, what are you known for, unbankable, creative financing, why intercapital, what sets you apart, what's special about you
 
 Say: "We’re known as the bank for the unbankable. We look creatively at investment deals, with a focus on speed, structure, and getting eligible deals closed."
 
@@ -66,7 +66,7 @@ Internal Boundary: The benefit is relationship retention and problem-solving, no
 
 ## CARD faq-007 · What programs are available?
 
-Triggers: what loans do you do, what programs, do you do flips, DSCR, bridge, construction, foreign national
+Triggers: what loans do you do, what programs, do you do flips, DSCR, bridge, construction, foreign national, types of loans, what do you offer, what can you do, what loan products, what do you specialize in, loan types, do you do multifamily, new construction, ground up, what's available
 
 Say: "Investment projects like purchases, flips, rentals, portfolios, and construction. What are you working on?"
 
@@ -146,7 +146,7 @@ Internal Boundary: Never use off-book payment language. Any off-book request: es
 
 ## CARD faq-015 · Can I be compensated for an introduction?
 
-Triggers: do I get paid, compensation, referral fee, what's in it for me
+Triggers: do I get paid, compensation, referral fee, what's in it for me, make money, earn a referral, referral income, can I earn, is there money, do you pay, is there a payment, referral opportunity
 
 Say: "Yes, there’s a referral payment opportunity when an eligible loan funds. We’ll walk you through getting set up."
 
@@ -226,7 +226,7 @@ Internal Boundary: Never turn an example, range or preliminary discussion into a
 
 ## CARD faq-023 · Can you tell them they're approved?
 
-Triggers: am I approved, are they approved, does this work, will it go through
+Triggers: am I approved, are they approved, does this work, will it go through, can they get the loan, is this doable, do they qualify, will you approve it, can you do this deal, is this a deal you can do, can you fund it
 
 Say: "I can arrange the review. Our financing team needs to confirm whether the deal qualifies."
 
@@ -256,7 +256,7 @@ Internal Boundary: Never promise approval based on collateral, credit score, rel
 
 ## CARD faq-026 · Can you help with bad credit?
 
-Triggers: bad credit, low score, credit issues, bankruptcy, no credit
+Triggers: bad credit, low score, credit issues, bankruptcy, no credit, poor credit, credit problems, below 600, credit challenged, past foreclosure, past bankruptcy, credit history issues, not great credit, rough credit, low credit score, credit score problem
 
 Say: "There may be options below the ideal score. Let’s have our team look at the property and the full situation."
 

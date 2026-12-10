@@ -6,7 +6,7 @@ Version 0.3. Conversational adaptation of Keith coaching and the factual source 
 
 ## CARD esc-keith
 
-Triggers: rate, interest, points, how much can I get, LTV, how much down, terms, how fast can you close, will I qualify, minimum credit score, approval
+Triggers: rate, interest, points, how much can I get, LTV, how much down, terms, how fast can you close, will I qualify, minimum credit score, approval, what's the rate, current rates, today's rate, how many points, what's the cost, how quick, turn time, how long does it take, what's your timeline, what's the timeline, minimum FICO, credit requirement, what credit do I need, income requirement, can I get approved, do I qualify, leverage, loan to value, loan to cost, LTC, how much will you lend, max loan, what can you lend, what's the max
 
 Say: "Let me get Keith or someone from our financing team on the line to give you the right answer."
 
@@ -30,7 +30,7 @@ Say: "I can’t change the payment arrangement myself. Let me have the team revi
 
 ## CARD esc-occupancy
 
-Triggers: I'll live there, my daughter will live in it, primary home, house hack, owner-occupied, not sure if I'll move in
+Triggers: I'll live there, my daughter will live in it, primary home, house hack, owner-occupied, not sure if I'll move in, would they let me live there, is it owner occ, what about house hacking, my son will stay there, family will live there, personal residence, planning to move in, moving into it, will occupy it, intended to occupy
 
 Say: "This program is for business-purpose investment properties the borrower won’t live in. Let our team review the intended use before we go further."
 
@@ -68,7 +68,7 @@ Say: "The referral program is for business-purpose investment loans. It doesn’
 
 ## CARD esc-presentation-approval
 
-Triggers: come present to my office, lunch and learn, team meeting, webinar, speak at our event
+Triggers: come present to my office, lunch and learn, team meeting, webinar, speak at our event, present to my team, train my agents, training session, office presentation, can you come in, office visit, speak to my team, train the office, come to our office, host a meeting, educational session, can you do a training
 
 Say: "Absolutely. Let me coordinate that with our team. What dates work for your office?"
 

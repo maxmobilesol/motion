@@ -175,6 +175,10 @@ footer strong{color:var(--fg)}
   background:rgba(210,153,34,.12);
   border-color:rgba(210,153,34,.4);
 }
+.coach-card.ai{
+  background:rgba(46,160,67,.1);
+  border-color:rgba(46,160,67,.35);
+}
 .coach-card.active{ display:flex }
 .coach-badge{
   font-size:10px;
@@ -193,6 +197,11 @@ footer strong{color:var(--fg)}
   background:rgba(210,153,34,.25);
   color:var(--warn);
   border-color:rgba(210,153,34,.4);
+}
+.coach-card.ai .coach-badge{
+  background:rgba(46,160,67,.2);
+  color:#3fb950;
+  border-color:rgba(46,160,67,.4);
 }
 .coach-say{
   flex:1;
@@ -246,7 +255,7 @@ footer strong{color:var(--fg)}
 
 <footer>
   <div class="footer-meta">
-    <strong>KB Coaching</strong>
+    <strong>Live Coach</strong>
     <span class="badge" id="coach-status">Ready</span>
     <span style="color:var(--fg2);margin-left:4px" id="coach-idle">Listening for triggers…</span>
     <span class="latency" id="latency"></span>
@@ -273,7 +282,7 @@ function connect() {
     const m = JSON.parse(e.data);
     if (m.type === 'status') applyStatus(m);
     if (m.type === 'transcript') addSegment(m);
-    if (m.type === 'coaching') showCoaching(m.cards);
+    if (m.type === 'coaching') showCoaching(m.cards, m.source);
   };
 }
 
@@ -361,23 +370,28 @@ function addSegment(m) {
   lastTs = m.ts;
 }
 
-function showCoaching(cards) {
+function showCoaching(cards, source) {
   if (!cards || !cards.length) return;
-  // Show highest-priority card (escalation first; already sorted server-side)
-  const card = cards[0];
+  const card   = cards[0];  // escalation cards sorted first by server
+  const isAi   = source === 'ai';
   const el     = document.getElementById('coach-card');
   const idEl   = document.getElementById('coach-id');
   const sayEl  = document.getElementById('coach-say');
   const idleEl = document.getElementById('coach-idle');
 
-  const shortId = card.id.split('·')[0].trim();
-  idEl.textContent  = card.escalation ? '⚡ ESCALATE · ' + shortId : shortId;
+  if (isAi) {
+    idEl.textContent = '✦ AI Coach';
+    el.className = 'coach-card active ai';
+  } else {
+    const shortId = card.id.split('·')[0].trim();
+    idEl.textContent  = card.escalation ? '⚡ ESCALATE · ' + shortId : shortId;
+    el.className = 'coach-card active' + (card.escalation ? ' esc' : '');
+  }
   sayEl.textContent = card.say;
-  el.className = 'coach-card active' + (card.escalation ? ' esc' : '');
   idleEl.hidden = true;
 
   if (_coachTimer) clearTimeout(_coachTimer);
-  _coachTimer = setTimeout(dismissCoaching, 15000);
+  _coachTimer = setTimeout(dismissCoaching, isAi ? 20000 : 15000);
 }
 
 function dismissCoaching() {

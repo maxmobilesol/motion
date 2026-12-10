@@ -4,7 +4,7 @@ Status: UPDATED WORKING COPY v0.3; source-backed facts retained; conversational 
 Category explanation only; no transaction-specific quote or approval from this card.
 
 ## CARD prog-fix-and-flip
-Triggers: flip, fix and flip, rehab and resell, renovate and sell, flipper
+Triggers: flip, fix and flip, rehab and resell, renovate and sell, flipper, buy and flip, fixer upper, fixer-upper, ARV, after repair value, after-repair value, distressed property, rehab loan, rehab project, rehab the property, buy low fix sell, buy to flip, quick flip, flip project, house flip, flipping houses, flipping a house, want to flip, buying to renovate, purchase and rehab, purchase to renovate, acquisition and rehab
 Who it's for: An investor buying a property to renovate and resell.
 Say: "We can review purchase and rehab financing for investors. What’s the project?"
 

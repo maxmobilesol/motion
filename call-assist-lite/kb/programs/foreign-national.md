@@ -4,7 +4,7 @@ Status: UPDATED WORKING COPY v0.3; source-backed facts retained; conversational 
 Category explanation only; no transaction-specific quote or approval from this card.
 
 ## CARD prog-foreign-national
-Triggers: foreign national, not a citizen, overseas investor, international, no social security, work permit, ITIN
+Triggers: foreign national, not a citizen, overseas investor, international, no social security, work permit, ITIN, green card, visa holder, non-US citizen, investor visa, H-1B, E-2 visa, no SSN, no American credit, no US credit history, investor from abroad, investing from overseas, international buyer, lives outside the US, lives in another country, not a US resident, permanent resident
 Who it's for: An eligible international investor buying or financing U.S. investment property.
 Say: "We have an option for international investors to review. Our team can explain what’s needed for the specific borrower and property."
 

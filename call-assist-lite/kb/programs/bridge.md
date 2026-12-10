@@ -4,7 +4,7 @@ Status: UPDATED WORKING COPY v0.3; source-backed facts retained; conversational 
 Category explanation only; no transaction-specific quote or approval from this card.
 
 ## CARD prog-bridge
-Triggers: bridge loan, short-term, quick close, need to close fast, until I refinance, until I sell
+Triggers: bridge loan, short-term, quick close, need to close fast, until I refinance, until I sell, gap financing, swing loan, temporary loan, interim financing, short term capital, buy time, hard money, private lender, stabilization loan, need money temporarily, close quickly, fast close, quick funding, acquisition loan, need to move fast, need quick capital, need funding fast
 Who it's for: An investor who needs short-term capital until a sale, stabilization or a long-term loan.
 Say: "That’s short-term funding while the investor works toward a sale or longer-term financing. Let our team look at the deal."
 

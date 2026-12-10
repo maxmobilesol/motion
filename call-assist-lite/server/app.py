@@ -13,6 +13,7 @@ import uvicorn
 
 import config
 import kb_engine
+import ai_fallback
 from audio.loopback import LoopbackAdapter
 from audio.microphone import MicrophoneAdapter
 from transcription.bus import TranscriptBus, TranscriptSegment
@@ -87,6 +88,16 @@ async def _broadcast(msg: dict) -> None:
     _clients.difference_update(dead)
 
 
+async def _maybe_ai_fallback(text: str) -> None:
+    suggestion = await ai_fallback.query(text)
+    if suggestion:
+        await _broadcast({
+            "type": "coaching",
+            "source": "ai",
+            "cards": [{"id": "ai-suggestion", "say": suggestion, "escalation": False}],
+        })
+
+
 def _on_segment(segment: TranscriptSegment) -> None:
     if _loop is None:
         return
@@ -104,11 +115,17 @@ def _on_segment(segment: TranscriptSegment) -> None:
         asyncio.run_coroutine_threadsafe(
             _broadcast({
                 "type": "coaching",
+                "source": "kb",
                 "cards": [
                     {"id": c.id, "say": c.say, "escalation": c.is_escalation}
                     for c in cards
                 ],
             }),
+            _loop,
+        )
+    else:
+        asyncio.run_coroutine_threadsafe(
+            _maybe_ai_fallback(segment.text),
             _loop,
         )
 

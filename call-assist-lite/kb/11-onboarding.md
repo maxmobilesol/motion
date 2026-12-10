@@ -6,7 +6,7 @@ Version 0.3. Conversational adaptation of Keith coaching and the factual source 
 
 ## CARD onb-overview
 
-Triggers: how does onboarding work, what's involved, how long to get set up
+Triggers: how does onboarding work, what's involved, how long to get set up, how do I get set up, what do I need to do, getting started, what's the process, how do I join, how does signup work, what's the signup process, how do I enroll, what's next to get started
 
 Say: "We start with your information, get your broker involved, complete the agreement and W-9, and get your referral setup ready."
 
@@ -26,7 +26,7 @@ Say: "Hi [Name], your setup is complete and here’s your referral link: [URL]. 
 
 ## CARD onb-not-complete
 
-Triggers: can I send a deal now, I haven't signed yet but I have an investor
+Triggers: can I send a deal now, I haven't signed yet but I have an investor, I haven't finished the paperwork, not fully set up yet, can I still refer someone, I have a client right now, have an investor ready, deal before I'm set up
 
 Say: "I can connect the funding question with our team now. We also need to finish your partner setup before treating it as a program referral."
 

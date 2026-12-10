@@ -4,7 +4,7 @@ Status: UPDATED WORKING COPY v0.3; source-backed facts retained; conversational 
 Category explanation only; no transaction-specific quote or approval from this card.
 
 ## CARD prog-portfolio
-Triggers: portfolio loan, blanket loan, several properties, multiple rentals, use my other properties, collateral
+Triggers: portfolio loan, blanket loan, several properties, multiple rentals, use my other properties, collateral, cross-collateral, multiple properties, real estate portfolio, bunch of properties, stack of properties, all my properties, all my rentals, cash out on multiple, equity in multiple, group of houses, group my properties, roll them together, combine the properties, financed portfolio, investor portfolio, residential portfolio, ten doors, twenty doors, doors
 Who it's for: An investor financing two or more properties together, or using existing properties as collateral.
 Say: "Yes, we can review portfolios. Tell me about the properties, and I’ll get our team to go over the scenario with you."
 

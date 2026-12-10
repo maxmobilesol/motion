@@ -6,7 +6,7 @@ Version 0.3. Conversational adaptation of Keith coaching and the factual source 
 
 ## CARD obj-lender
 
-Triggers: I already have a lender, I'm good, we have someone, my lender handles it
+Triggers: I already have a lender, I'm good, we have someone, my lender handles it, we use someone else, happy with who I have, working with another lender, got a lender, have someone I work with, our go-to lender, have a preferred lender
 
 Say: "That’s good. Keep us as another tool in your toolbox. If something falls through, give us a call and let our team take a look."
 
@@ -14,7 +14,7 @@ Say: "That’s good. Keep us as another tool in your toolbox. If something falls
 
 ## CARD obj-send-info
 
-Triggers: send me information, email me something, just send it over
+Triggers: send me information, email me something, just send it over, forward me the details, can you send that to me, I'll review it, send it to me, shoot me an email, send something over, email me the details, drop me an email
 
 Say: "Absolutely. What’s your best email? When would be a good time to follow up after you’ve had a look?"
 
@@ -30,7 +30,7 @@ Say: "Absolutely. Who’s the right person at your office? I can send the inform
 
 ## CARD obj-no-time
 
-Triggers: I don't have time, no deals right now, maybe later, busy season
+Triggers: I don't have time, no deals right now, maybe later, busy season, call me later, wrong time, slow right now, nothing going on, bad timing, market is slow, not right now, hit me up later, check back later, reach out later
 
 Say: "Absolutely. When would be a better time for us to talk?"
 
@@ -62,7 +62,7 @@ Say: "Understood. I’ll record your request and stop the outreach."
 
 ## CARD obj-hard-money
 
-Triggers: are you a hard money lender, are you just hard money
+Triggers: are you a hard money lender, are you just hard money, private money lender, private lender, bridge lender, only hard money, is this hard money
 
 Say: "We have short-term financing for projects like flips and bridge loans, along with rental and portfolio options. What are you working on?"
 
@@ -70,7 +70,7 @@ Say: "We have short-term financing for projects like flips and bridge loans, alo
 
 ## CARD obj-no-investors
 
-Triggers: I don't work with investors, I only do first-time buyers, I don't have investor clients
+Triggers: I don't work with investors, I only do first-time buyers, I don't have investor clients, I focus on retail, just residential buyers, I do regular homes, only owner-occupied, I specialize in buyers, I don't have investor business
 
 Say: "This could give you another way to build your business. Would you like to see how the investor side works?"
 
@@ -78,7 +78,7 @@ Say: "This could give you another way to build your business. Would you like to 
 
 ## CARD obj-complicated
 
-Triggers: sounds complicated, too much paperwork, sounds like a lot
+Triggers: sounds complicated, too much paperwork, sounds like a lot, that's too complicated, not sure I understand, that sounds hard, too much work, too involved, lot of steps, seems like a lot, is there a simpler way, that's a lot to take in
 
 Say: "You make the introduction, and our team does the financing heavy lifting. We’ll walk you through getting set up."
 

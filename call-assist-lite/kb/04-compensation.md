@@ -3,7 +3,7 @@ Version 0.3. Source: Keith’s supplied role-play and coaching; written compensa
 Do not volunteer a percentage or math example in the opening. Answer the actual question. “Loan origination commission” is conversational wording for the company compensation defined in the agreement, not a new compensation base.
 
 ## CARD comp-sentence
-Triggers: split, percentage, forty sixty, 40/60
+Triggers: split, percentage, forty sixty, 40/60, how is it split, what's my cut, how much do I get, what percentage, how do you share it, what's my share, how is it divided
 Say: "It’s a 40/60 split of our loan origination commission—40% to the approved referral partner and 60% to us on eligible funded loans."
 
 ## CARD comp-disclaimer-required
@@ -12,11 +12,11 @@ Say: "The written agreement explains the payment requirements. Let’s walk thro
 Internal: Use the complete compensation disclosure in 17 where required. This short delivery card does not waive any disclosure obligation or change the agreement. Do not append the full disclosure automatically to every interest question.
 
 ## CARD comp-presentation
-Triggers: why referral, share commission
+Triggers: why referral, share commission, explain the program, how does it work, what do I get out of it, what's in it for me, how do you compensate, how does the money work, what's the deal, tell me how this works
 Say: "When your investors need financing, you introduce them to us, and we share our loan origination commission on eligible funded referrals."
 
 ## CARD comp-illustration
-Triggers: example, numbers, hundred thousand
+Triggers: example, numbers, hundred thousand, give me an example, show me the math, break down the numbers, walk me through it, how much would that be, what would that look like, can you show me
 Say: "For example, on a hundred-thousand-dollar loan, if our origination commission were twenty-five hundred dollars, your referral payment would be a thousand dollars in that example."
 Internal: $100,000 × 2.5% = $2,500; $2,500 × 40% = $1,000. Hypothetical funded transaction, not a standard fee quote or entitlement. Pause after the example. Do not use sale price or home value as the loan principal.
 
