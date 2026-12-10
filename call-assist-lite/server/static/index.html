@@ -192,6 +192,8 @@ footer strong{color:var(--fg)}
 <script>
 'use strict';
 let ws, paused = false, lastTs = null;
+// Track last segment per speaker for line merging
+const lastSeg = {}; // { speaker: {el, ts} }
 
 function connect() {
   ws = new WebSocket('ws://127.0.0.1:8765/ws');
@@ -256,13 +258,30 @@ function addSegment(m) {
   const t = new Date(m.ts * 1000).toLocaleTimeString('en-US',
     { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
-  const div = document.createElement('div');
-  div.className = 'seg';
-  div.innerHTML =
-    `<div class="seg-who ${isCalr ? 'caller' : 'rep'}">${isCalr ? 'Caller' : 'Rep'}</div>` +
-    `<div class="seg-text">${esc(m.text)}</div>` +
-    `<div class="seg-time">${t}</div>`;
-  area.appendChild(div);
+  const prev = lastSeg[m.speaker];
+  if (prev && (m.ts - prev.ts) < 3) {
+    // Append to existing line — same speaker within 3 s
+    prev.textEl.textContent += ' ' + m.text;
+    prev.ts = m.ts;
+  } else {
+    const div = document.createElement('div');
+    div.className = 'seg';
+    const textEl = document.createElement('div');
+    textEl.className = 'seg-text';
+    textEl.textContent = m.text;
+    const whoEl = document.createElement('div');
+    whoEl.className = `seg-who ${isCalr ? 'caller' : 'rep'}`;
+    whoEl.textContent = isCalr ? 'Caller' : 'Rep';
+    const timeEl = document.createElement('div');
+    timeEl.className = 'seg-time';
+    timeEl.textContent = t;
+    div.appendChild(whoEl);
+    div.appendChild(textEl);
+    div.appendChild(timeEl);
+    area.appendChild(div);
+    lastSeg[m.speaker] = { textEl, ts: m.ts };
+  }
+
   area.scrollTop = area.scrollHeight;
 
   if (lastTs !== null) {
@@ -276,6 +295,8 @@ function clearDisplay() {
   const area = document.getElementById('transcript');
   area.innerHTML = '';
   lastTs = null;
+  delete lastSeg.CALLER;
+  delete lastSeg.REP;
   document.getElementById('latency').textContent = '';
 }
 
