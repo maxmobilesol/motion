@@ -12,6 +12,7 @@ from fastapi.responses import HTMLResponse
 import uvicorn
 
 import config
+import kb_engine
 from audio.loopback import LoopbackAdapter
 from audio.microphone import MicrophoneAdapter
 from transcription.bus import TranscriptBus, TranscriptSegment
@@ -50,6 +51,8 @@ def _load_whisper():
 async def lifespan(app: FastAPI):
     global _loop
     _loop = asyncio.get_running_loop()
+    n = kb_engine.load()
+    print(f"KB loaded: {n} coaching cards", flush=True)
     print("Loading Whisper model (small int8)…", flush=True)
     await _loop.run_in_executor(None, _load_whisper)
     print(f"Ready.  Open  http://{config.SERVER_HOST}:{config.SERVER_PORT}", flush=True)
@@ -96,6 +99,18 @@ def _on_segment(segment: TranscriptSegment) -> None:
         }),
         _loop,
     )
+    cards = kb_engine.match(segment.text)
+    if cards:
+        asyncio.run_coroutine_threadsafe(
+            _broadcast({
+                "type": "coaching",
+                "cards": [
+                    {"id": c.id, "say": c.say, "escalation": c.is_escalation}
+                    for c in cards
+                ],
+            }),
+            _loop,
+        )
 
 # ---------------------------------------------------------------------------
 # Routes

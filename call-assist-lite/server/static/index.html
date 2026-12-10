@@ -135,8 +135,15 @@ footer{
   color:var(--fg2);
   flex-shrink:0;
   display:flex;
+  flex-direction:column;
+  gap:0;
+  transition:padding .15s;
+}
+.footer-meta{
+  display:flex;
   align-items:center;
   gap:8px;
+  min-height:22px;
 }
 footer strong{color:var(--fg)}
 .badge{
@@ -149,7 +156,62 @@ footer strong{color:var(--fg)}
   background:rgba(255,255,255,.07);
   color:var(--fg2);
   border:1px solid var(--border);
+  flex-shrink:0;
 }
+
+/* ── Coaching card ───────────────────────────────── */
+.coach-card{
+  display:none;
+  align-items:flex-start;
+  gap:8px;
+  padding:8px 10px;
+  margin-top:7px;
+  border-radius:7px;
+  background:rgba(31,111,235,.12);
+  border:1px solid rgba(31,111,235,.3);
+  animation:fadein .2s ease;
+}
+.coach-card.esc{
+  background:rgba(210,153,34,.12);
+  border-color:rgba(210,153,34,.4);
+}
+.coach-card.active{ display:flex }
+.coach-badge{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  padding:2px 7px;
+  border-radius:4px;
+  flex-shrink:0;
+  margin-top:1px;
+  background:rgba(31,111,235,.25);
+  color:#58a6ff;
+  border:1px solid rgba(31,111,235,.4);
+}
+.coach-card.esc .coach-badge{
+  background:rgba(210,153,34,.25);
+  color:var(--warn);
+  border-color:rgba(210,153,34,.4);
+}
+.coach-say{
+  flex:1;
+  font-size:12.5px;
+  color:var(--fg);
+  line-height:1.5;
+}
+.coach-dismiss{
+  flex-shrink:0;
+  background:none;
+  border:none;
+  color:var(--fg2);
+  cursor:pointer;
+  font-size:14px;
+  padding:0 2px;
+  line-height:1;
+  align-self:flex-start;
+}
+.coach-dismiss:hover{ color:var(--fg) }
 
 /* ── Latency chip ─────────────────────────────────── */
 .latency{
@@ -183,17 +245,24 @@ footer strong{color:var(--fg)}
 </div>
 
 <footer>
-  <strong>KB Coaching:</strong>
-  <span class="badge">Phase 1</span>
-  <span id="coaching-hint">Transcription-only mode — coaching not yet enabled</span>
-  <span class="latency" id="latency"></span>
+  <div class="footer-meta">
+    <strong>KB Coaching</strong>
+    <span class="badge" id="coach-status">Ready</span>
+    <span style="color:var(--fg2);margin-left:4px" id="coach-idle">Listening for triggers…</span>
+    <span class="latency" id="latency"></span>
+  </div>
+  <div class="coach-card" id="coach-card">
+    <span class="coach-badge" id="coach-id">esc-keith</span>
+    <span class="coach-say" id="coach-say"></span>
+    <button class="coach-dismiss" id="coach-dismiss" title="Dismiss">×</button>
+  </div>
 </footer>
 
 <script>
 'use strict';
 let ws, paused = false, lastTs = null;
-// Track last segment per speaker for line merging
-const lastSeg = {}; // { speaker: {el, ts} }
+const lastSeg = {}; // { speaker: {el, ts} } — same-speaker line merging
+let _coachTimer = null;
 
 function connect() {
   ws = new WebSocket('ws://127.0.0.1:8765/ws');
@@ -204,6 +273,7 @@ function connect() {
     const m = JSON.parse(e.data);
     if (m.type === 'status') applyStatus(m);
     if (m.type === 'transcript') addSegment(m);
+    if (m.type === 'coaching') showCoaching(m.cards);
   };
 }
 
@@ -291,6 +361,32 @@ function addSegment(m) {
   lastTs = m.ts;
 }
 
+function showCoaching(cards) {
+  if (!cards || !cards.length) return;
+  // Show highest-priority card (escalation first; already sorted server-side)
+  const card = cards[0];
+  const el     = document.getElementById('coach-card');
+  const idEl   = document.getElementById('coach-id');
+  const sayEl  = document.getElementById('coach-say');
+  const idleEl = document.getElementById('coach-idle');
+
+  const shortId = card.id.split('·')[0].trim();
+  idEl.textContent  = card.escalation ? '⚡ ESCALATE · ' + shortId : shortId;
+  sayEl.textContent = card.say;
+  el.className = 'coach-card active' + (card.escalation ? ' esc' : '');
+  idleEl.hidden = true;
+
+  if (_coachTimer) clearTimeout(_coachTimer);
+  _coachTimer = setTimeout(dismissCoaching, 15000);
+}
+
+function dismissCoaching() {
+  if (_coachTimer) { clearTimeout(_coachTimer); _coachTimer = null; }
+  const el = document.getElementById('coach-card');
+  el.className = 'coach-card';
+  document.getElementById('coach-idle').hidden = false;
+}
+
 function clearDisplay() {
   const area = document.getElementById('transcript');
   area.innerHTML = '';
@@ -298,6 +394,7 @@ function clearDisplay() {
   delete lastSeg.CALLER;
   delete lastSeg.REP;
   document.getElementById('latency').textContent = '';
+  dismissCoaching();
 }
 
 function esc(s) {
@@ -315,6 +412,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'F10') togglePause();
 });
 
+document.getElementById('coach-dismiss').addEventListener('click', dismissCoaching);
 connect();
 </script>
 </body>

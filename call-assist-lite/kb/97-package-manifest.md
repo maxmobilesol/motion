@@ -1,0 +1,42 @@
+# Package manifest
+Version 0.3
+SHA-256 of all other Markdown files. Manifest itself excluded.
+
+- `00-system-rules.md`: `7dea8027e1768a69ef5e0ac5ec2bad653c868dc973d25493f6990a0dfaf7d57f`
+- `01-script-agent.md`: `b42f0201bfd088354538a681bf7dbdd99b49781e0f9b591417fa35265d86a978`
+- `02-script-broker.md`: `5f15c85c814597c44e378db16434493eca6e04ce9f021016a65451879cbd51f2`
+- `03-openers.md`: `210ca092f0fee498f7440f1e71cae8304fff0aabf7c27f92ffb570b7eeab8936`
+- `04-compensation.md`: `747decd68bcfa11596acdc3d6e38bd5f5338cf0070332e2b9c97959c51a8075c`
+- `05-faq-cards.md`: `1cf5a8717ae33b83c4eace92e2a21725f658b0a0c122cb3fe2127c5feff235a9`
+- `06-objections.md`: `7c77e54e5a1309594867c754274a08951d60095fa1208ffee5042f6b1cf5e691`
+- `07-discovery.md`: `ae9716db1c8974960936c6a1f712b067c5e8ac8a74a3252e6ea3695dc42817c7`
+- `08-intake-and-handoff.md`: `1a4f3ac2865571818d3609e7ce17bf378e66c69cba949de9c8d0b3a6a59603e7`
+- `09-escalation.md`: `b9ba384951fe35d3167165f6c5373bf950ab0dd0ade0c6bd329924a1c0d7c18d`
+- `10-never-say.md`: `679da08b248450ea1cde0a93128ee033d26e19cf1c80eb458559e5d4979ab539`
+- `11-onboarding.md`: `d6d9df4f8cc5e4e7a077e6e78c8be6b92574a43331111ddbe1cf548643c9551b`
+- `12-close-and-follow-up.md`: `53d805842a39f555a2edb0a6f26c8fd658fecc7efe27944f04d6ba508201b096`
+- `13-glossary.md`: `e0758fbb475ffd3c1ddfb352e0a5a8cda2a1d841de73d4d8087ad09c7fdecb90`
+- `14-broker-fee-policy.md`: `312d8e63d38ce1a925fade960007a3c38c25291936e0b87d25bd4e047f70393b`
+- `15-company-facts.md`: `a41282deb0e9a536e9ae59658a59b50c494cbb9c0721bd951dd2dd1112319aa4`
+- `16-hubspot-logging.md`: `71d0b166980a892f566492f68add2a6084ecf00b40ed2c618e17b60b3e91734c`
+- `17-disclaimers.md`: `7d1b374cc8cc91b6840c52295cb914c63c2373ae1f5428a0d737aacf5ca1720f`
+- `18-text-email-templates.md`: `9a834db63644426b4cfe017f493ee4cc157425f0954d2d2ce49ad8dc26e3289c`
+- `19-executive-brokerage-briefing.md`: `0e25a684efe49f675e540c3878c4b64c4b92f16c5ab7fa6a109a6e05f3f438e1`
+- `20-three-cs.md`: `ea1d57881e5d72ee1211c3404476781c498d8964cdd22db6cc335bed93b61a39`
+- `21-voicemail-and-quick-replies.md`: `1601e1de4bbe7a65f4e4990854e84db6dc8735920295c7943925bbb7b5273e1f`
+- `22-source-and-voice-guide.md`: `1da4407814e8bae54ebb7ed0bfc543249ef9a40dff484f401faebf1227bf30c3`
+- `98-change-log.md`: `6f7ca56c3523f6003e5dee1c4dee071ee1b55d86f593e523a109d1f42561d869`
+- `99-open-questions.md`: `8acac26c7dbe33f5dae9d9015be17f0bbfff90b6ed9938d44bfa84c4bdb309da`
+- `README.md`: `e04b6e55d0de77c5b3a5e701b2976e7837f5d000eeb1acef4e7d6facd9c7834a`
+- `programs/bridge.md`: `6580a9e3690a00ff6585c3e4bcce0155c1383b789fa46de32a8a778b178b2ace`
+- `programs/dscr-rental.md`: `837582eb0aa938ee1f89a55e3f52774524162a2e5fe650ad9b3e6d0a1095261c`
+- `programs/fix-and-flip.md`: `b9f125b4bbc58265bdb91c7a4292efc8e2e2f1397b77dd73f4492d2b48398cd3`
+- `programs/foreign-national.md`: `bacd547e029f749a3df0604a134771223956d33aa61a396ae25de993b24f7d88`
+- `programs/general-rehab.md`: `ff78e0e32795b3b5aefed868058fe01eef1b0b6f9f3bc3b2aa05a62df4c73f3b`
+- `programs/land-bank-rehab.md`: `5725108e685a3bb63d7d9db2581c980d5154094e23a645bca4d8e4d4b727369a`
+- `programs/multifamily.md`: `0bc1a58a0b4e6a78c0671813bc014023bbb25efa9062011f97ed684f5a995518`
+- `programs/new-construction.md`: `0f05cb829c17bad15cd0b4550e9951526da5e3e045f372f9be311a92a87b3dd8`
+- `programs/portfolio.md`: `6172ea709b60f1e7687af37b94f544bedbc6c7271779f771089cc561e028dc19`
+- `programs/purchase.md`: `81349646c131272cb111989d0b9ce7e9bd3352dba84213be5de151ed233514f7`
+- `programs/refinance.md`: `a6fc24d1e4fcc4cd12928e319188862285eb08d44eb2a509bf70c44a83e5f332`
+- `reference/public-site-figures.md`: `ee95b48bcafdfddebb0bc91982ed27c01d620b102ab1188b9993fbd80441bef9`
