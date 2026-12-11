@@ -4,6 +4,7 @@ No audio is written to disk.  No external connections are made.
 """
 import asyncio
 import json
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -27,6 +28,10 @@ _clients: set[WebSocket] = set()
 _loop: asyncio.AbstractEventLoop | None = None
 _status: str = "ready"
 _whisper_model = None     # shared WhisperModel instance; set in lifespan
+
+# Per-card coaching cooldown — prevents same card firing repeatedly
+_shown_cards: dict[str, float] = {}
+_CARD_COOLDOWN = 90.0  # seconds before the same card can fire again
 
 # Active adapters and workers; rebuilt each Start
 _loopback: LoopbackAdapter | None = None
@@ -111,19 +116,26 @@ def _on_segment(segment: TranscriptSegment) -> None:
         _loop,
     )
     cards = kb_engine.match(segment.text)
-    if cards:
+    now = time.monotonic()
+    # Only surface cards that haven't been shown recently
+    fresh = [c for c in cards if (now - _shown_cards.get(c.id, 0.0)) >= _CARD_COOLDOWN]
+    if fresh:
+        for c in fresh:
+            _shown_cards[c.id] = now
         asyncio.run_coroutine_threadsafe(
             _broadcast({
                 "type": "coaching",
                 "source": "kb",
                 "cards": [
                     {"id": c.id, "say": c.say, "escalation": c.is_escalation}
-                    for c in cards
+                    for c in fresh
                 ],
             }),
             _loop,
         )
     else:
+        # No fresh KB match — use AI fallback (also fires when card is on cooldown,
+        # producing a naturally varied response instead of repeating the same script)
         asyncio.run_coroutine_threadsafe(
             _maybe_ai_fallback(segment.text),
             _loop,
@@ -221,6 +233,7 @@ async def control(action: str) -> dict:
         if _rep_worker:
             _rep_worker.stop()
         bus.clear()
+        _shown_cards.clear()
         _status = "stopped"
         await _broadcast({"type": "status", "state": "stopped"})
 

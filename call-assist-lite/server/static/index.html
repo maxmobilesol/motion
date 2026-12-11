@@ -73,14 +73,15 @@ button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 button.primary:hover:not(:disabled){opacity:.85}
 button:disabled{opacity:.35;cursor:default}
 
-/* ── Transcript area ─────────────────────────────── */
+/* ── Transcript area — chat bubble layout ────────── */
 .transcript{
   flex:1;
   overflow-y:auto;
   padding:16px 20px 24px;
   display:flex;
   flex-direction:column;
-  gap:11px;
+  gap:10px;
+  min-height:0;
 }
 .empty{
   text-align:center;
@@ -93,37 +94,57 @@ button:disabled{opacity:.35;cursor:default}
 .empty strong{color:var(--fg)}
 .empty small{font-size:11px;opacity:.55}
 
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Each segment is a bubble column, left or right */
 .seg{
   display:flex;
-  gap:10px;
+  flex-direction:column;
+  max-width:72%;
   animation:fadein .18s ease;
-  min-width:0;
 }
-@keyframes fadein{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.seg.caller-seg{ align-self:flex-start; }
+.seg.rep-seg{    align-self:flex-end;   }
+
+.seg-meta{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin-bottom:3px;
+}
+.seg.rep-seg .seg-meta{ flex-direction:row-reverse; }
+
 .seg-who{
-  flex-shrink:0;
-  width:52px;
   font-size:11px;
   font-weight:700;
   letter-spacing:.06em;
   text-transform:uppercase;
-  padding-top:2px;
 }
-.seg-who.caller{color:var(--caller)}
-.seg-who.rep{color:var(--rep)}
-.seg-text{
-  flex:1;
-  min-width:0;
-  line-height:1.6;
-  word-wrap:break-word;
-}
+.seg-who.caller{ color:var(--caller); }
+.seg-who.rep{    color:var(--rep);    }
+
 .seg-time{
-  flex-shrink:0;
   font-size:11px;
   color:var(--fg2);
-  padding-top:2px;
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
+}
+
+.seg-bubble{
+  padding:7px 12px;
+  line-height:1.6;
+  word-wrap:break-word;
+  font-size:14px;
+}
+.caller-seg .seg-bubble{
+  background:rgba(63,185,80,.1);
+  border:1px solid rgba(63,185,80,.18);
+  border-radius:2px 10px 10px 10px;
+}
+.rep-seg .seg-bubble{
+  background:rgba(88,166,255,.1);
+  border:1px solid rgba(88,166,255,.18);
+  border-radius:10px 2px 10px 10px;
 }
 
 /* ── Footer coaching panel ───────────────────────── */
@@ -134,10 +155,6 @@ footer{
   font-size:12px;
   color:var(--fg2);
   flex-shrink:0;
-  display:flex;
-  flex-direction:column;
-  gap:0;
-  transition:padding .15s;
 }
 .footer-meta{
   display:flex;
@@ -159,27 +176,47 @@ footer strong{color:var(--fg)}
   flex-shrink:0;
 }
 
-/* ── Coaching card ───────────────────────────────── */
+/* ── Coaching queue ───────────────────────────────── */
+.coach-queue{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin-top:7px;
+  max-height:220px;
+  overflow-y:auto;
+}
+
 .coach-card{
-  display:none;
+  display:flex;
   align-items:flex-start;
   gap:8px;
   padding:8px 10px;
-  margin-top:7px;
   border-radius:7px;
-  background:rgba(31,111,235,.12);
-  border:1px solid rgba(31,111,235,.3);
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  opacity:.5;
+  transition:opacity .2s;
   animation:fadein .2s ease;
 }
+/* Newest card — full brightness */
+.coach-card.current{
+  background:rgba(31,111,235,.12);
+  border-color:rgba(31,111,235,.35);
+  opacity:1;
+}
+/* Escalation */
 .coach-card.esc{
   background:rgba(210,153,34,.12);
   border-color:rgba(210,153,34,.4);
 }
+.coach-card.esc.current{ opacity:1; }
+/* AI card */
 .coach-card.ai{
   background:rgba(46,160,67,.1);
   border-color:rgba(46,160,67,.35);
 }
-.coach-card.active{ display:flex }
+.coach-card.ai.current{ opacity:1; }
+
 .coach-badge{
   font-size:10px;
   font-weight:700;
@@ -192,6 +229,7 @@ footer strong{color:var(--fg)}
   background:rgba(31,111,235,.25);
   color:#58a6ff;
   border:1px solid rgba(31,111,235,.4);
+  white-space:nowrap;
 }
 .coach-card.esc .coach-badge{
   background:rgba(210,153,34,.25);
@@ -209,6 +247,11 @@ footer strong{color:var(--fg)}
   color:var(--fg);
   line-height:1.5;
 }
+/* Bold text on the current (newest) card */
+.coach-card.current .coach-say{ font-weight:600; color:var(--fg); }
+/* Older cards slightly dimmed text */
+.coach-card:not(.current) .coach-say{ color:var(--fg2); }
+
 .coach-dismiss{
   flex-shrink:0;
   background:none;
@@ -241,14 +284,15 @@ footer strong{color:var(--fg)}
     <button id="btn-start" class="primary" disabled onclick="ctrl('start')">&#9654; Start</button>
     <button id="btn-pause" disabled onclick="togglePause()">&#9646;&#9646; Pause</button>
     <button id="btn-stop"  disabled onclick="ctrl('stop')">&#9632; Stop</button>
-    <button onclick="clearDisplay()" title="Clear transcript display (does not affect audio)">Clear</button>
+    <button onclick="clearDisplay()" title="Clear transcript display">Clear</button>
   </div>
 </header>
 
 <div class="transcript" id="transcript">
   <div class="empty" id="empty">
     Press <strong>Start</strong> to begin capturing.<br>
-    <span style="color:var(--fg2)">Caller audio: Realtek loopback · Rep audio: Microphone</span><br>
+    <span style="color:var(--caller)">Caller</span> bubbles appear on the left &nbsp;·&nbsp;
+    <span style="color:var(--rep)">Rep</span> bubbles appear on the right<br>
     <small>All audio is processed locally. Nothing is recorded or transmitted externally.</small>
   </div>
 </div>
@@ -260,18 +304,17 @@ footer strong{color:var(--fg)}
     <span style="color:var(--fg2);margin-left:4px" id="coach-idle">Listening for triggers…</span>
     <span class="latency" id="latency"></span>
   </div>
-  <div class="coach-card" id="coach-card">
-    <span class="coach-badge" id="coach-id">esc-keith</span>
-    <span class="coach-say" id="coach-say"></span>
-    <button class="coach-dismiss" id="coach-dismiss" title="Dismiss">×</button>
-  </div>
+  <div class="coach-queue" id="coach-queue"></div>
 </footer>
 
 <script>
 'use strict';
 let ws, paused = false, lastTs = null;
-const lastSeg = {}; // { speaker: {el, ts} } — same-speaker line merging
-let _coachTimer = null;
+const lastSeg = {};   // { speaker: {bubbleEl, ts} }
+
+// Coaching queue — newest first
+const MAX_COACH = 5;
+let coachQueue = [];
 
 function connect() {
   ws = new WebSocket('ws://127.0.0.1:8765/ws');
@@ -280,9 +323,9 @@ function connect() {
   ws.onerror = () => {};
   ws.onmessage = e => {
     const m = JSON.parse(e.data);
-    if (m.type === 'status') applyStatus(m);
+    if (m.type === 'status')    applyStatus(m);
     if (m.type === 'transcript') addSegment(m);
-    if (m.type === 'coaching') showCoaching(m.cards, m.source);
+    if (m.type === 'coaching')  pushCoaching(m.cards, m.source);
   };
 }
 
@@ -298,67 +341,71 @@ function applyStatus(m) {
   lbl.textContent = { ready:'Ready', recording:'Recording', paused:'Paused',
                       stopped:'Stopped', disconnected:'Reconnecting…' }[s] || s;
 
-  const ready = m.ready !== false; // default true once model loads
+  const ready = m.ready !== false;
   start.disabled = !ready || s === 'recording' || s === 'paused' || s === 'disconnected';
   pause.disabled = s !== 'recording' && s !== 'paused';
   stop.disabled  = s !== 'recording' && s !== 'paused';
   paused = (s === 'paused');
   pause.textContent = paused ? '▶ Resume' : '⏸ Pause';
 
-  if (!ready && s === 'ready') {
-    lbl.textContent = 'Loading model…';
-  }
+  if (!ready && s === 'ready') lbl.textContent = 'Loading model…';
 }
 
 function ctrl(action) {
   fetch('/control/' + action, { method: 'POST' })
     .then(r => r.json())
     .then(d => {
-      if (!d.ok) {
+      if (!d.ok)
         document.getElementById('status-label').textContent = 'Error: ' + (d.error || 'unknown');
-      }
     })
-    .catch(e => {
+    .catch(() => {
       document.getElementById('status-label').textContent = 'Request failed — see terminal';
-      console.error('ctrl error:', e);
     });
 }
 
-function togglePause() {
-  ctrl(paused ? 'resume' : 'pause');
-}
+function togglePause() { ctrl(paused ? 'resume' : 'pause'); }
 
+/* ── Transcript: chat bubble layout ─────────────── */
 function addSegment(m) {
   const empty = document.getElementById('empty');
   if (empty) empty.remove();
 
-  const area = document.getElementById('transcript');
+  const area   = document.getElementById('transcript');
   const isCalr = m.speaker === 'CALLER';
   const t = new Date(m.ts * 1000).toLocaleTimeString('en-US',
     { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
   const prev = lastSeg[m.speaker];
-  if (prev && (m.ts - prev.ts) < 3) {
-    // Append to existing line — same speaker within 3 s
-    prev.textEl.textContent += ' ' + m.text;
+  // Extend merge window to 6 s — Whisper often yields chunks 3-5 s apart for one sentence
+  if (prev && (m.ts - prev.ts) < 6) {
+    prev.bubbleEl.textContent += ' ' + m.text;
     prev.ts = m.ts;
   } else {
-    const div = document.createElement('div');
-    div.className = 'seg';
-    const textEl = document.createElement('div');
-    textEl.className = 'seg-text';
-    textEl.textContent = m.text;
-    const whoEl = document.createElement('div');
-    whoEl.className = `seg-who ${isCalr ? 'caller' : 'rep'}`;
-    whoEl.textContent = isCalr ? 'Caller' : 'Rep';
-    const timeEl = document.createElement('div');
-    timeEl.className = 'seg-time';
-    timeEl.textContent = t;
-    div.appendChild(whoEl);
-    div.appendChild(textEl);
-    div.appendChild(timeEl);
-    area.appendChild(div);
-    lastSeg[m.speaker] = { textEl, ts: m.ts };
+    const seg = document.createElement('div');
+    seg.className = `seg ${isCalr ? 'caller-seg' : 'rep-seg'}`;
+
+    const meta = document.createElement('div');
+    meta.className = 'seg-meta';
+
+    const who = document.createElement('div');
+    who.className = `seg-who ${isCalr ? 'caller' : 'rep'}`;
+    who.textContent = isCalr ? 'Caller' : 'Rep';
+
+    const time = document.createElement('div');
+    time.className = 'seg-time';
+    time.textContent = t;
+
+    meta.appendChild(who);
+    meta.appendChild(time);
+
+    const bubble = document.createElement('div');
+    bubble.className = 'seg-bubble';
+    bubble.textContent = m.text;
+
+    seg.appendChild(meta);
+    seg.appendChild(bubble);
+    area.appendChild(seg);
+    lastSeg[m.speaker] = { bubbleEl: bubble, ts: m.ts };
   }
 
   area.scrollTop = area.scrollHeight;
@@ -370,49 +417,65 @@ function addSegment(m) {
   lastTs = m.ts;
 }
 
-function showCoaching(cards, source) {
+/* ── Coaching queue ───────────────────────────────── */
+function pushCoaching(cards, source) {
   if (!cards || !cards.length) return;
-  const card   = cards[0];  // escalation cards sorted first by server
-  const isAi   = source === 'ai';
-  const el     = document.getElementById('coach-card');
-  const idEl   = document.getElementById('coach-id');
-  const sayEl  = document.getElementById('coach-say');
-  const idleEl = document.getElementById('coach-idle');
-
-  if (isAi) {
-    idEl.textContent = '✦ AI Coach';
-    el.className = 'coach-card active ai';
-  } else {
-    const shortId = card.id.split('·')[0].trim();
-    idEl.textContent  = card.escalation ? '⚡ ESCALATE · ' + shortId : shortId;
-    el.className = 'coach-card active' + (card.escalation ? ' esc' : '');
-  }
-  sayEl.textContent = card.say;
-  idleEl.hidden = true;
-
-  if (_coachTimer) clearTimeout(_coachTimer);
-  _coachTimer = setTimeout(dismissCoaching, isAi ? 20000 : 15000);
+  const card = cards[0];
+  coachQueue.unshift({ id: card.id, say: card.say, isAi: source === 'ai', escalation: card.escalation });
+  if (coachQueue.length > MAX_COACH) coachQueue.length = MAX_COACH;
+  renderQueue();
 }
 
-function dismissCoaching() {
-  if (_coachTimer) { clearTimeout(_coachTimer); _coachTimer = null; }
-  const el = document.getElementById('coach-card');
-  el.className = 'coach-card';
-  document.getElementById('coach-idle').hidden = false;
+function renderQueue() {
+  const container = document.getElementById('coach-queue');
+  container.innerHTML = '';
+  document.getElementById('coach-idle').hidden = coachQueue.length > 0;
+
+  coachQueue.forEach((data, i) => {
+    const el = document.createElement('div');
+    let cls = 'coach-card';
+    if (i === 0)         cls += ' current';
+    if (data.isAi)       cls += ' ai';
+    else if (data.escalation) cls += ' esc';
+    el.className = cls;
+
+    const badge = document.createElement('span');
+    badge.className = 'coach-badge';
+    if (data.isAi) {
+      badge.textContent = '✦ AI Coach';
+    } else {
+      const shortId = data.id.split('·')[0].trim();
+      badge.textContent = data.escalation ? '⚡ ESCALATE · ' + shortId : shortId;
+    }
+
+    const say = document.createElement('span');
+    say.className = 'coach-say';
+    say.textContent = data.say;
+
+    const btn = document.createElement('button');
+    btn.className = 'coach-dismiss';
+    btn.title = 'Dismiss';
+    btn.textContent = '×';
+    btn.addEventListener('click', () => {
+      coachQueue.splice(i, 1);
+      renderQueue();
+    });
+
+    el.appendChild(badge);
+    el.appendChild(say);
+    el.appendChild(btn);
+    container.appendChild(el);
+  });
 }
 
 function clearDisplay() {
-  const area = document.getElementById('transcript');
-  area.innerHTML = '';
+  document.getElementById('transcript').innerHTML = '';
   lastTs = null;
   delete lastSeg.CALLER;
   delete lastSeg.REP;
   document.getElementById('latency').textContent = '';
-  dismissCoaching();
-}
-
-function esc(s) {
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  coachQueue = [];
+  renderQueue();
 }
 
 // Keyboard shortcuts
@@ -426,7 +489,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'F10') togglePause();
 });
 
-document.getElementById('coach-dismiss').addEventListener('click', dismissCoaching);
 connect();
 </script>
 </body>
