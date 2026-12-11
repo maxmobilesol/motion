@@ -6,7 +6,7 @@
 LOOPBACK_DEVICE_ID: int = 13
 MICROPHONE_DEVICE_ID = None  # None = system default
 
-WHISPER_MODEL: str = "small"
+WHISPER_MODEL: str = "tiny.en"       # 4x faster than small; en-only matches our use case
 WHISPER_COMPUTE_TYPE: str = "int8"   # CPU-only; no GPU detected
 WHISPER_LANGUAGE: str = "en"
 

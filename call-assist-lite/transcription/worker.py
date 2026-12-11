@@ -62,7 +62,7 @@ class TranscriptionWorker:
     # --- inference loop ---
 
     # Minimum audio to accumulate before calling Whisper (reduces fragments).
-    _MIN_BUFFER_S = 1.5
+    _MIN_BUFFER_S = 0.8
     # RMS below this is treated as silence — suppresses Whisper hallucination.
     _ENERGY_GATE = 0.005
 
@@ -99,8 +99,9 @@ class TranscriptionWorker:
                 audio,
                 language=config.WHISPER_LANGUAGE,
                 beam_size=1,
+                condition_on_previous_text=False,
                 vad_filter=True,
-                vad_parameters={"min_silence_duration_ms": 500},
+                vad_parameters={"min_silence_duration_ms": 200},
             )
             for seg in segments:
                 text = seg.text.strip()
